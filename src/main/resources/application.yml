@@ -1,0 +1,51 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: java-zhixue
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # createDatabaseIfNotExist=true：首次连接自动建库（需 MySQL 账号具备 CREATE 权限）
+    url: jdbc:mysql://localhost:3306/java_zhixue?characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+  sql:
+    init:
+      # 数据库初始化由 DatabaseInitializer 统一完成（幂等），关闭 Spring 自动脚本执行
+      mode: never
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+
+mybatis-plus:
+  # 自定义 SQL 映射文件位置（联表查询等）
+  mapper-locations: classpath*:mapper/*.xml
+  configuration:
+    # 数据库下划线列名 -> 实体驼峰属性自动映射
+    map-underscore-to-camel-case: true
+    # 开发期打印 SQL，便于联调（生产可关闭）
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+# 数据库初始化器配置
+zhixue:
+  db:
+    # 是否在启动时自动初始化数据库（幂等：空库才执行）
+    init-enabled: true
+    init-schema: db/schema.sql
+    init-seed: db/seed.sql
+  # JWT 签名密钥（生产务必更换）
+  jwt:
+    secret: ${JWT_SECRET:java-zhixue-jwt-secret-please-change-in-prod}
+  # 知识库版本（随知识库种子包抬版本）
+  kb:
+    version: 0.1.0
+
+logging:
+  level:
+    com.zhixue: info
+    com.zhixue.mapper: debug

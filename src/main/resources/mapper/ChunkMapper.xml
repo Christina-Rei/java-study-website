@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhixue.mapper.ChunkMapper">
+
+    <!-- JSON 列 keywords 显式指定 JacksonTypeHandler，其余列自动映射 -->
+    <resultMap id="ChunkResultMap" type="com.zhixue.entity.Chunk" autoMapping="true">
+        <id column="chunk_id" property="chunkId"/>
+        <result column="keywords" property="keywords"
+                typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+    </resultMap>
+
+    <select id="selectByKpId" resultMap="ChunkResultMap">
+        SELECT c.*
+        FROM chunk c
+        JOIN chunk_kp ck ON c.chunk_id = ck.chunk_id
+        WHERE ck.kp_id = #{kpId} AND c.status = 'active'
+        ORDER BY c.difficulty ASC, c.chunk_id ASC
+    </select>
+</mapper>
