@@ -1,0 +1,33 @@
+# ===== 后端（Maven / Java） =====
+backend/target/
+*.class
+*.jar
+*.war
+
+# ===== 前端（Node / Vite） =====
+frontend/node_modules/
+frontend/dist/
+
+# ===== IDE =====
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+bin/
+
+# ===== 系统 / 日志 / 临时 =====
+.DS_Store
+Thumbs.db
+*.log
+
+# ===== Word 临时锁文件 =====
+~$*
+
+# ===== 本地杂物（不进仓库） =====
+_extract_docs.txt
+/需求分析文档备份.docx
+/Java课程大作业要求.docx

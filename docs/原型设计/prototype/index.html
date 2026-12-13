@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>java智学 - Java异常处理学习平台</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("zhixue-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <button class="brand" data-page="home" aria-label="返回首页">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>java智学</span>
+      </button>
+
+      <nav class="main-nav" aria-label="主要导航">
+        <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span><span>学习首页</span></button>
+        <button class="nav-item" data-page="knowledge"><span class="nav-icon">▦</span><span>知识学习</span></button>
+        <button class="nav-item" data-page="practice"><span class="nav-icon">✓</span><span>题库</span></button>
+      </nav>
+
+      <div class="nav-divider"></div>
+      <nav class="main-nav secondary-nav" aria-label="学习记录导航">
+        <button class="nav-item" data-page="records"><span class="nav-icon">◷</span><span>学习记录</span></button>
+        <button class="nav-item" data-page="profile"><span class="nav-icon">◎</span><span>个人中心</span></button>
+      </nav>
+
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="search-box" id="searchButton" type="button">
+          <span class="search-symbol">⌕</span>
+          <span>搜索知识点、题目或代码...</span>
+          <kbd>⌘ K</kbd>
+        </button>
+        <div class="top-actions">
+          <button class="icon-button theme-toggle" id="themeToggle" aria-label="切换主题" title="切换深浅主题">☾</button>
+          <button class="ai-toolbar-button" id="openAiDrawer" aria-label="打开AI助手"><span>✦</span><b>AI助手</b></button>
+          <button class="icon-button" aria-label="通知">♢<span class="notice-dot"></span></button>
+          <button class="profile-button" data-page="profile">
+            <span class="avatar">李</span>
+            <span class="profile-name">李明<small>初级学习者</small></span>
+            <span class="chevron">⌄</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="app" class="content"></main>
+    </div>
+  </div>
+
+  <div class="search-modal" id="searchModal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <section class="search-panel" role="dialog" aria-label="知识检索">
+      <div class="search-panel-input">
+        <span>⌕</span>
+        <input id="globalSearch" placeholder="搜索异常处理知识..." autocomplete="off">
+        <button id="closeSearch">ESC</button>
+      </div>
+      <div class="search-results">
+        <p class="search-tip">热门搜索</p>
+        <button data-open-knowledge="异常体系"><span>异常体系</span><small>Throwable、Error、Exception...</small><b>›</b></button>
+        <button data-open-knowledge="try-catch-finally"><span>try-catch-finally</span><small>异常捕获与资源清理</small><b>›</b></button>
+        <button data-open-knowledge="异常传播"><span>异常传播机制</span><small>方法调用链中的异常流转</small><b>›</b></button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"><span id="toastIcon">✓</span><span id="toastText">操作成功</span></div>
+  <aside class="ai-drawer" id="aiDrawer" aria-hidden="true">
+    <header class="ai-drawer-header">
+      <div><span class="ai-avatar">✦</span><div><strong>AI助手</strong><small>Java 异常学习助手</small></div></div>
+      <button id="closeAiDrawer" aria-label="关闭AI助手">×</button>
+    </header>
+    <div class="ai-context">
+      <span>当前上下文</span>
+      <strong id="aiContextTitle">Java 异常学习</strong>
+    </div>
+    <div class="ai-drawer-messages" id="aiDrawerMessages">
+      <div class="drawer-message ai">你好！我可以帮你解释知识、分析代码或补全异常处理题目。</div>
+      <div class="drawer-shortcuts">
+        <button data-ai-prompt="帮我解释异常传播机制">解释异常传播</button>
+        <button data-ai-prompt="帮我分析这段 Java 异常代码">分析代码</button>
+      </div>
+    </div>
+    <footer class="ai-drawer-input">
+      <textarea id="aiDrawerInput" placeholder="输入问题或粘贴 Java 代码..."></textarea>
+      <button id="sendAiDrawer" aria-label="发送">↑</button>
+    </footer>
+  </aside>
+  <script src="app.js"></script>
+</body>
+</html>

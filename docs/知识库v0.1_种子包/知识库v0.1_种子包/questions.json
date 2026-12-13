@@ -1,0 +1,307 @@
+[
+  {
+    "question_id": "EX-Q-0001",
+    "kp_ids": [
+      "EX-01-03-01"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "stem": "下列哪一个异常属于受检异常（checked exception）？",
+    "options": [
+      {
+        "key": "A",
+        "text": "NullPointerException"
+      },
+      {
+        "key": "B",
+        "text": "IOException"
+      },
+      {
+        "key": "C",
+        "text": "IllegalArgumentException"
+      },
+      {
+        "key": "D",
+        "text": "ArithmeticException"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "受检异常指 Exception 中除 RuntimeException 及其子类以外的部分。IOException 直接继承 Exception，属于受检异常，必须捕获或声明；NullPointerException、IllegalArgumentException、ArithmeticException 都继承 RuntimeException，属于非受检异常，编译器不强制处理。",
+    "common_wrong": {
+      "A": "把「很常见的异常」误当成受检异常，实际上 NPE 是运行时异常。",
+      "C": "IllegalArgumentException 名字像受检异常，但它继承 RuntimeException。"
+    },
+    "source_chunk_ids": [
+      "EX-CH-0002"
+    ],
+    "score": 2,
+    "tags": [
+      "受检异常",
+      "异常分类"
+    ]
+  },
+  {
+    "question_id": "EX-Q-0002",
+    "kp_ids": [
+      "EX-02-02-02"
+    ],
+    "type": "code-reading",
+    "difficulty": 2,
+    "stem": "下面代码的输出是什么？",
+    "code": "public class FinallyReturn {\n    static int f() {\n        try {\n            return 1;\n        } finally {\n            return 2;\n        }\n    }\n\n    public static void main(String[] args) {\n        System.out.println(f());\n    }\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "1"
+      },
+      {
+        "key": "B",
+        "text": "2"
+      },
+      {
+        "key": "C",
+        "text": "先输出 1 再输出 2"
+      },
+      {
+        "key": "D",
+        "text": "编译错误"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "try 中的 return 1 会先确定返回值，然后进入 finally 执行；finally 中的 return 2 覆盖了这个返回值，所以 f() 返回 2。如果 finally 中只是打印而不 return，则输出 1。",
+    "common_wrong": {
+      "A": "忽略了 finally 中的 return 会覆盖 try 的返回值。",
+      "C": "误以为两次 return 都会输出，但 return 只是返回值，不会打印。"
+    },
+    "source_chunk_ids": [
+      "EX-CH-0004"
+    ],
+    "score": 2,
+    "tags": [
+      "finally",
+      "return"
+    ]
+  },
+  {
+    "question_id": "EX-Q-0003",
+    "kp_ids": [
+      "EX-01-03-01"
+    ],
+    "type": "judge",
+    "difficulty": 1,
+    "stem": "非受检异常即使既不捕获也不声明，程序仍然可以通过编译。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "编译期检查只针对受检异常。非受检异常（Error、RuntimeException 及其子类）不需要捕获或声明，编译器不会报错，但运行时可能抛出并导致线程终止。",
+    "source_chunk_ids": [
+      "EX-CH-0002"
+    ],
+    "score": 2,
+    "tags": [
+      "非受检异常",
+      "编译期检查"
+    ]
+  },
+  {
+    "question_id": "EX-Q-0004",
+    "kp_ids": [
+      "EX-03-03-01"
+    ],
+    "type": "code-reading",
+    "difficulty": 2,
+    "stem": "下面代码的输出顺序是什么？",
+    "code": "public class Demo {\n    static void a() { b(); }\n    static void b() { throw new IllegalStateException(\"boom\"); }\n\n    public static void main(String[] args) {\n        try {\n            a();\n        } catch (IllegalStateException e) {\n            System.out.println(\"caught: \" + e.getMessage());\n        } finally {\n            System.out.println(\"done\");\n        }\n        System.out.println(\"after\");\n    }\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "caught: boom / done / after"
+      },
+      {
+        "key": "B",
+        "text": "caught: boom / after / done"
+      },
+      {
+        "key": "C",
+        "text": "done / caught: boom / after"
+      },
+      {
+        "key": "D",
+        "text": "程序直接终止，什么也不输出"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "b() 抛出的异常沿调用栈传到 a()，a() 没有 catch，继续传到 main 的 try-catch 被捕获，所以先输出 caught: boom；随后执行 finally 输出 done；最后执行 try-catch-finally 之后的语句输出 after。整个过程体现了异常沿调用栈向上传播、并在每一层出栈时执行 finally 的顺序。",
+    "source_chunk_ids": [
+      "EX-CH-0006"
+    ],
+    "score": 2,
+    "tags": [
+      "异常传播",
+      "finally",
+      "执行顺序"
+    ]
+  },
+  {
+    "question_id": "EX-Q-0005",
+    "kp_ids": [
+      "EX-01-03-01"
+    ],
+    "type": "fill",
+    "difficulty": 1,
+    "stem": "受检异常必须被 ______（填一个关键字或动作），或者在方法签名上用 throws 声明，否则无法通过编译。",
+    "answer": [
+      "捕获",
+      "catch",
+      "try-catch"
+    ],
+    "explanation": "受检异常的处理只有两条路：在当前方法内用 try-catch 捕获，或者用 throws 声明把责任交给调用者。两者都没有时，编译器报 unreported exception。",
+    "source_chunk_ids": [
+      "EX-CH-0002"
+    ],
+    "score": 2,
+    "tags": [
+      "受检异常",
+      "try-catch",
+      "throws"
+    ]
+  },
+  {
+    "question_id": "EX-Q-0006",
+    "kp_ids": [
+      "EX-02-03-02"
+    ],
+    "type": "multiple",
+    "difficulty": 3,
+    "stem": "关于 try-with-resources，下列说法正确的有？",
+    "options": [
+      {
+        "key": "A",
+        "text": "资源类必须实现 AutoCloseable 接口"
+      },
+      {
+        "key": "B",
+        "text": "多个资源按声明顺序依次关闭"
+      },
+      {
+        "key": "C",
+        "text": "try 块与 close() 同时抛异常时，close() 的异常被抑制"
+      },
+      {
+        "key": "D",
+        "text": "可以通过 getSuppressed() 获取被抑制的异常"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "explanation": "try-with-resources 要求资源实现 AutoCloseable（Closeable 是其子接口）。多个资源按声明顺序的逆序关闭，所以 B 错。try 块抛出异常后 close() 也抛出异常时，主异常继续传播，close() 的异常被标记为 suppressed，可通过 Throwable.getSuppressed() 读取，因此 C、D 正确。",
+    "common_wrong": {
+      "B": "记成了「按声明顺序关闭」，实际是逆序。",
+      "C": "误以为 close 的异常会覆盖主异常，那是手写 finally 时才会出现的问题。"
+    },
+    "source_chunk_ids": [
+      "EX-CH-0005"
+    ],
+    "score": 3,
+    "tags": [
+      "try-with-resources",
+      "suppressed",
+      "关闭顺序"
+    ]
+  },
+  {
+    "question_id": "EX-Q-0007",
+    "kp_ids": [
+      "EX-02-01-02"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "stem": "下面代码的运行结果是？",
+    "code": "public class CatchOrder {\n    public static void main(String[] args) {\n        try {\n            throw new java.io.IOException(\"io\");\n        } catch (Exception e) {\n            System.out.println(\"A\");\n        } catch (java.io.IOException e) {\n            System.out.println(\"B\");\n        }\n    }\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "输出 A"
+      },
+      {
+        "key": "B",
+        "text": "输出 B"
+      },
+      {
+        "key": "C",
+        "text": "编译错误"
+      },
+      {
+        "key": "D",
+        "text": "运行时抛出 IOException"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "catch 从上到下匹配，Exception 是 IOException 的父类，写在前面会让后面的 catch (IOException) 永远不可达，编译器直接报错 exception IOException has already been caught，程序根本无法编译。正确写法是把子类 IOException 放在父类 Exception 之前。",
+    "common_wrong": {
+      "A": "只看到「Exception 能接住所有异常」就选了 A，忽略了编译期就会报错。"
+    },
+    "source_chunk_ids": [
+      "EX-CH-0003"
+    ],
+    "score": 2,
+    "tags": [
+      "catch",
+      "匹配顺序",
+      "编译错误"
+    ]
+  },
+  {
+    "question_id": "EX-Q-0008",
+    "kp_ids": [
+      "EX-03-02-02"
+    ],
+    "type": "judge",
+    "difficulty": 3,
+    "stem": "子类重写父类方法时，可以把父类方法声明的受检异常替换成更宽泛的受检异常。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "重写方法的受检异常声明不能比父类更宽：可以不抛、可以抛更窄的子类异常，但不能新增父类没有声明的受检异常。例如父类 throws IOException，子类改抛 Exception 会编译失败。这样规定是为了保证里氏替换——用父类引用调用时，调用方按父类的异常契约准备就足够了。",
+    "source_chunk_ids": [
+      "EX-CH-0009"
+    ],
+    "score": 3,
+    "tags": [
+      "重写",
+      "受检异常",
+      "throws"
+    ]
+  }
+]

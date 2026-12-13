@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>java智学</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("zhixue-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<style>
+:root{--blue:#3478f6;--soft:#edf4ff;--line:#e7ebf2;--text:#172033;--muted:#718096}
+*{box-sizing:border-box}body{margin:0;font-family:"PingFang SC","Microsoft YaHei",Arial,sans-serif;color:var(--text);background:#f5f7fb}button,textarea{font:inherit}button{cursor:pointer}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:220px;background:#fff;border-right:1px solid var(--line);padding:20px 14px}.brand{height:44px;border:0;background:transparent;display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;color:#183153;margin-bottom:24px}.brand i{width:36px;height:36px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font-style:normal}.nav{display:grid;gap:5px}.nav button{height:46px;border:0;border-radius:9px;background:transparent;color:#667085;text-align:left;padding:0 13px}.nav button.active{background:var(--soft);color:var(--blue);font-weight:700}.divider{height:1px;background:var(--line);margin:17px 10px}.main-wrap{margin-left:220px;min-height:100vh}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:relative;z-index:40}.search{width:390px;height:40px;border:1px solid var(--line);border-radius:8px;background:#fafbfc;color:#9aa4b2;text-align:left;padding:0 12px}.topright{display:flex;align-items:center;gap:10px}.ai-top{height:38px;border:1px solid #dfe7f5;border-radius:8px;background:#f8fbff;color:#4f6685}.ai-top i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--blue);color:#fff;margin-right:6px;font-style:normal}.profile{border:0;background:transparent;display:flex;align-items:center;gap:8px}.avatar{width:36px;height:36px;border-radius:50%;background:#6688dd;color:#fff;display:grid;place-items:center}.content{padding:28px 32px;transition:margin-right .24s}.title{display:flex;justify-content:space-between;margin-bottom:22px}.title h1{margin:0 0 6px;font-size:24px}.title p{margin:0;color:var(--muted);font-size:13px}.welcome{height:146px;border-radius:12px;background:linear-gradient(120deg,#eef5ff,#f5f8ff);padding:24px 28px;margin-bottom:18px}.welcome h2{margin:0 0 8px}.welcome p{color:#687891;font-size:13px}.card{background:#fff;border:1px solid var(--line);border-radius:12px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.section-head h3{margin:0;font-size:15px}.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.category{min-height:142px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px;text-align:left;display:flex;flex-direction:column}.category.featured{border-color:#bcd3ff;background:#f7faff}.category i{width:34px;height:34px;border-radius:8px;background:var(--soft);color:var(--blue);display:grid;place-items:center;font-style:normal;margin-bottom:10px}.category strong{font-size:13px}.category small{min-height:34px;color:#8793a5;font-size:10px;line-height:1.7;margin-top:6px}.category b{margin-top:auto;color:var(--blue);font-size:11px}.bottom{display:grid;grid-template-columns:1.45fr 1fr;gap:14px}.section{padding:18px}.continue{height:98px;border:1px solid #edf0f5;border-radius:9px;display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;padding:12px}.continue-icon{width:44px;height:44px;border-radius:9px;background:var(--soft);color:var(--blue);display:grid;place-items:center}.primary{height:36px;border:0;border-radius:7px;background:var(--blue);color:#fff;padding:0 13px}.secondary{height:36px;border:1px solid var(--line);border-radius:7px;background:#fff;color:#667085;padding:0 13px}.link{border:0;background:transparent;color:var(--blue);font-size:12px}.recommend{display:grid;gap:7px}.recommend button{min-height:48px;border:1px solid #edf0f5;border-radius:8px;background:#fff;display:grid;grid-template-columns:32px 1fr auto;align-items:center;text-align:left;padding:7px 10px}.recommend strong,.recommend small{display:block}.recommend small{color:#98a2b3;font-size:9px}.recommend b{color:var(--blue);font-size:10px}.ri{width:27px;height:27px;border-radius:7px;background:var(--soft);color:var(--blue);display:grid;place-items:center;font-size:9px;font-weight:700}
+.knowledge-layout{display:grid;grid-template-columns:218px 1fr;gap:14px}.knowledge-side,.knowledge-main,.knowledge-aside{background:#fff;border:1px solid var(--line);border-radius:12px}.knowledge-side{padding:14px 10px}.knowledge-side h3{font-size:13px}.cat-toc{width:100%;height:38px;border:0;border-radius:6px;background:transparent;color:#667085;text-align:left;padding:0 8px}.cat-toc.open{background:#f5f8fd;color:var(--blue);font-weight:700}.subtopic{width:100%;height:32px;border:0;border-radius:5px;background:transparent;text-align:left;padding:0 8px;color:#8793a5;font-size:10px}.subtopic.active{background:var(--soft);color:var(--blue)}.knowledge-main{padding:24px 28px}.breadcrumb{color:#98a2b3;font-size:11px}.lead{color:#667085;font-size:13px;line-height:1.8}.concepts{display:grid;gap:12px}.concept{border:1px solid #e3e9f2;border-left:4px solid #3478f6;border-radius:10px;padding:16px 18px;background:#fff}.concept.kb-syntax{border-left-color:#22a06b}.concept.kb-attention{border-left-color:#e89b2d}.concept strong{display:flex;align-items:center;font-size:14px;margin-bottom:9px}.concept strong::before{content:"";width:8px;height:8px;border-radius:50%;background:#3478f6;margin-right:8px;flex:none}.concept.kb-syntax strong::before{background:#22a06b}.concept.kb-attention strong::before{background:#e89b2d}.concept p{margin:0;color:#526079;font-size:13px;line-height:1.9}.kb-actions{display:flex;align-items:center;gap:12px;margin-top:24px;flex-wrap:wrap}.kb-btn{height:42px;border-radius:9px;padding:0 20px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:8px;transition:.15s}.kb-primary{margin-left:auto;background:var(--blue);color:#fff;border:0;box-shadow:0 6px 16px rgba(52,120,246,.22)}.kb-primary:hover{background:#2762cf}.kb-next{background:#fff;color:var(--blue);border:1px solid #bcd3ff}.kb-next:hover{background:var(--soft);border-color:var(--blue)}.example-merged{display:grid;gap:10px;margin-top:14px}.example-merged>div{border-radius:10px;padding:14px 16px;border:1px solid #e3e9f2;background:#fff}.example-merged strong{display:block;font-size:12px;margin-bottom:6px}.example-merged p{margin:0;font-size:13px;line-height:1.9;color:#42506a}.example-q{background:#f6f8fc;border-color:#e6ebf3}.example-q strong{color:#4a5a70}.example-a{background:#eaf7f1;border-color:#d8eee3}.example-a strong{color:#22a06b}.example-analysis{background:#fbfdff}.example-analysis strong{color:#3478f6}.wrongbook{margin-top:14px}.wrong-item{width:100%;min-height:64px;border:1px solid #edf0f5;border-radius:10px;background:#fff;display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:12px;text-align:left;padding:10px 14px;color:var(--text)}.wrong-item:hover{border-color:#bcd3ff;background:#f8fbff}.wrong-num{width:32px;height:32px;border-radius:8px;background:#fff0f0;color:#d95c5c;display:grid;place-items:center;font-weight:700;font-size:12px}.wrong-copy strong{font-size:13px}.wrong-copy small{display:block;color:#98a2b3;font-size:10px;margin-top:4px}.wrong-item b{color:var(--blue);font-size:12px}.wrong-empty{padding:32px 20px;text-align:center;color:#aab4c2}.wrong-empty strong{display:block;font-size:13px;color:#98a2b3;margin-bottom:6px}.wrong-empty small{font-size:11px}.code{border-radius:9px;background:#182235;color:#dce6f7;padding:14px;font:12px/1.75 Consolas,monospace}.example{border:1px solid #dfe7f2;border-radius:9px;padding:14px;background:#fbfdff;font-size:12px}.knowledge-aside{padding:15px;height:max-content}
+.bank-tabs{height:48px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px;display:flex;gap:5px;margin-bottom:14px}.bank-tabs button{border:0;border-radius:7px;background:transparent;color:#7d8899;padding:0 14px}.bank-tabs button.active{background:var(--soft);color:var(--blue)}.bank-layout{display:grid;grid-template-columns:220px 1fr;gap:14px}.bank-side{height:max-content;padding:12px}.bank-topic{width:100%;height:44px;border:0;border-radius:7px;background:transparent;display:flex;justify-content:space-between;align-items:center;color:#667085;font-size:11px}.bank-topic.active{background:var(--soft);color:var(--blue)}.bank-topic small{color:#98a2b3}.bank-main{overflow:hidden}.bank-head{height:62px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 18px}.question-row{width:100%;min-height:72px;border:0;border-bottom:1px solid #edf0f5;background:#fff;display:grid;grid-template-columns:36px 1fr 54px 18px;align-items:center;text-align:left;padding:8px 10px}.question-row small{display:block;color:#98a2b3;font-size:9px}.difficulty{height:24px;border-radius:99px;display:grid;place-items:center;font-size:9px}.easy{background:#eaf7f1;color:#22a06b}.medium{background:#fff6e7;color:#e89b2d}.hard{background:#fff0f0;color:#d95c5c}.practice-layout{display:grid;grid-template-columns:1fr 220px;gap:14px}.question-card{padding:22px}.editor{border-radius:9px;overflow:hidden;background:#182235}.editor textarea{width:100%;height:220px;border:0;outline:0;background:#182235;color:#dce6f7;padding:14px;font:12px/1.75 Consolas,monospace}.question-actions{display:flex;justify-content:flex-end;margin-top:18px}.feedback{display:none;margin-top:16px;border:1px solid #d8eee3;border-radius:9px;padding:13px;background:#eaf7f1;font-size:11px}.feedback.show{display:block}.feedback.error{border-color:#f1d0d0;background:#fff0f0}.side-panel{padding:15px}
+.records-layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.stat{padding:14px}.stat strong{display:block;font-size:20px}.mastery{display:grid;grid-template-columns:110px 1fr 32px;align-items:center;gap:10px;height:38px;font-size:11px}.profile-layout{display:grid;grid-template-columns:250px 1fr;gap:14px}.profile-card{text-align:center;padding:24px}.large{width:82px;height:82px;border-radius:50%;background:#6688dd;color:#fff;display:grid;place-items:center;font-size:28px;margin:0 auto 12px}.profile-info{padding:20px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field label{display:block;color:#7d8899;font-size:11px}.field input{width:100%;height:38px;border:1px solid var(--line);border-radius:7px;padding:0 10px}
+.main-wrap.ai-open .content{margin-right:300px}.ai-drawer{position:fixed;right:0;top:0;bottom:0;width:300px;background:#fff;border-left:1px solid var(--line);z-index:50;transform:translateX(100%);transition:.24s;display:grid;grid-template-rows:68px 58px 1fr 86px}.ai-drawer.open{transform:translateX(0);box-shadow:-14px 0 36px rgba(23,32,51,.18)}.drawer-head{border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 16px}.drawer-context{margin:10px 12px;height:48px;border-radius:8px;background:#f5f8fd;padding:8px 10px;font-size:10px}.drawer-messages{overflow:auto;padding:14px 12px}.drawer-message{max-width:88%;border-radius:9px;padding:10px 12px;font-size:11px;line-height:1.75;margin-bottom:9px}.drawer-message.ai{background:#f4f6fa}.drawer-message.user{background:var(--blue);color:#fff;margin-left:auto}.drawer-input{border-top:1px solid var(--line);display:flex;gap:8px;padding:10px 12px}.drawer-input textarea{flex:1;height:64px;border:1px solid var(--line);border-radius:8px;padding:8px}.drawer-input button{width:34px;height:34px;border:0;border-radius:7px;background:var(--blue);color:#fff}.toast{position:fixed;right:24px;bottom:-70px;height:44px;border-radius:8px;background:#26344a;color:#fff;padding:14px;z-index:200}.toast.show{bottom:24px}
+@media(max-width:1100px){.sidebar{width:190px}.main-wrap{margin-left:190px}.knowledge-layout{grid-template-columns:190px 1fr}.knowledge-aside{display:none}.categories{grid-template-columns:repeat(2,1fr)}}
+.theme-btn{width:38px;height:38px;border:1px solid #dfe7f5;border-radius:8px;background:#f8fbff;color:#4f6685;font-size:16px;display:grid;place-items:center}
+/* 深色主题 */
+[data-theme="dark"] body{background:#101521;color:#e7edf7}
+[data-theme="dark"] .sidebar, [data-theme="dark"] .topbar, [data-theme="dark"] .card, [data-theme="dark"] .knowledge-side, [data-theme="dark"] .knowledge-main, [data-theme="dark"] .knowledge-aside, [data-theme="dark"] .bank-side, [data-theme="dark"] .bank-main, [data-theme="dark"] .profile-card, [data-theme="dark"] .profile-info, [data-theme="dark"] .ai-drawer{background:#171d2b;border-color:#293246}
+[data-theme="dark"] .topbar{background:rgba(23,29,43,.96)!important}
+[data-theme="dark"] .brand{color:#f2f6ff}[data-theme="dark"] .brand i, [data-theme="dark"] .avatar, [data-theme="dark"] .large{background:linear-gradient(135deg,#79a6ef,#6759a8)}
+[data-theme="dark"] .nav button{color:#9da9bc;border-radius:10px}[data-theme="dark"] .nav button:hover{background:#1c2434;color:#eef4ff}[data-theme="dark"] .nav button.active{background:#21314a;color:#91b6f5}[data-theme="dark"] .divider{background:#293246}
+[data-theme="dark"] .search{background:#111722;border-color:#293246;color:#b7c3d6}[data-theme="dark"] .profile{color:#edf3fd}[data-theme="dark"] .profile b{color:#edf3fd}[data-theme="dark"] .topright{color:#edf3fd}
+[data-theme="dark"] .ai-top{background:#1a2332;border-color:#2f3b51;color:#bdd0ec}[data-theme="dark"] .ai-top i{background:#638bd5}
+[data-theme="dark"] .title h1{color:#f2f6fd}[data-theme="dark"] .title p, [data-theme="dark"] .lead, [data-theme="dark"] .breadcrumb, [data-theme="dark"] .mastery, [data-theme="dark"] .profile-card p{color:#96a3b7}
+[data-theme="dark"] .welcome{background:linear-gradient(120deg,#1a2638,#1a2031);border:1px solid #2a3953}[data-theme="dark"] .welcome p{color:#abb8cb}[data-theme="dark"] .welcome h2{color:#edf3fd}
+[data-theme="dark"] .category, [data-theme="dark"] .section, [data-theme="dark"] .continue, [data-theme="dark"] .concept, [data-theme="dark"] .example, [data-theme="dark"] .bank-side, [data-theme="dark"] .bank-main, [data-theme="dark"] .bank-head, [data-theme="dark"] .question-card, [data-theme="dark"] .side-panel, [data-theme="dark"] .stat, [data-theme="dark"] .profile-card, [data-theme="dark"] .profile-info, [data-theme="dark"] .question-row{background:#171d2b;border-color:#293246}
+[data-theme="dark"] .category.featured{background:linear-gradient(135deg,#1b2638,#171d2b);border-color:#34496b}[data-theme="dark"] .category i, [data-theme="dark"] .continue-icon, [data-theme="dark"] .ri{background:#24334d;color:#92baff}[data-theme="dark"] .category strong, [data-theme="dark"] .continue strong, [data-theme="dark"] .section-head h3, [data-theme="dark"] .knowledge-main h2, [data-theme="dark"] .bank-head strong, [data-theme="dark"] .question-row strong, [data-theme="dark"] .profile-card h2{color:#edf3fd}[data-theme="dark"] .category small, [data-theme="dark"] .continue small, [data-theme="dark"] .concept p, [data-theme="dark"] .bank-head small, [data-theme="dark"] .question-row small{color:#94a1b6}
+[data-theme="dark"] .primary{background:#638bd5}[data-theme="dark"] .secondary{background:#171d2b;border-color:#293246;color:#b5c1d4}[data-theme="dark"] .link{color:#86aff0}
+[data-theme="dark"] .bottom, [data-theme="dark"] .categories, [data-theme="dark"] .knowledge-layout, [data-theme="dark"] .bank-layout, [data-theme="dark"] .records-layout, [data-theme="dark"] .profile-layout, [data-theme="dark"] .practice-layout{color:#e7edf7}
+[data-theme="dark"] .knowledge-side, [data-theme="dark"] .knowledge-main, [data-theme="dark"] .knowledge-aside, [data-theme="dark"] .bank-side, [data-theme="dark"] .bank-main, [data-theme="dark"] .question-card, [data-theme="dark"] .side-panel, [data-theme="dark"] .profile-card, [data-theme="dark"] .profile-info, [data-theme="dark"] .stat, [data-theme="dark"] .section{border-radius:14px}
+[data-theme="dark"] .category, [data-theme="dark"] .continue, [data-theme="dark"] .concept, [data-theme="dark"] .question-row, [data-theme="dark"] .bank-topic{border-radius:11px}
+[data-theme="dark"] .cat-toc, [data-theme="dark"] .subtopic, [data-theme="dark"] .bank-topic{background:#171d2b;color:#b5c1d4}[data-theme="dark"] .cat-toc.open, [data-theme="dark"] .subtopic.active, [data-theme="dark"] .bank-topic.active, [data-theme="dark"] .bank-tabs button.active{background:#21314a;color:#91b6f5}
+[data-theme="dark"] .bank-tabs{background:#171d2b;border-color:#293246}[data-theme="dark"] .bank-tabs button{color:#9aa7ba}[data-theme="dark"] .bank-head{border-color:#293246}[data-theme="dark"] .question-row{border-color:#293246}[data-theme="dark"] .question-row:hover{background:#1b2332}[data-theme="dark"] .bank-topic small{color:#94a1b6}
+[data-theme="dark"] .code, [data-theme="dark"] .editor, [data-theme="dark"] .editor textarea{background:#0d1320}[data-theme="dark"] .code{border:1px solid #273249;color:#d9e3f3}[data-theme="dark"] .editor{border:1px solid #273249}[data-theme="dark"] .editor textarea{color:#d9e3f3}
+[data-theme="dark"] .difficulty.easy{background:#17372f;color:#78c8a9}[data-theme="dark"] .difficulty.medium{background:#3a3021;color:#ddb477}[data-theme="dark"] .difficulty.hard{background:#40262d;color:#e58b94}
+[data-theme="dark"] .feedback{background:#17342f;border-color:#2f5e53;color:#c8ddd6}[data-theme="dark"] .feedback.error{background:#40262d;border-color:#70414a;color:#ecc1c5}
+[data-theme="dark"] .ai-drawer{background:#171d2b;border-color:#293246}[data-theme="dark"] .drawer-head{background:#171d2b;border-color:#293246}[data-theme="dark"] .drawer-head strong{color:#eef4ff}[data-theme="dark"] .drawer-head button{background:#252d3e;color:#aab6c8;border:0;border-radius:7px}[data-theme="dark"] .drawer-context{background:#20293a}[data-theme="dark"] .drawer-message.ai{background:#202838;color:#bdc7d8}[data-theme="dark"] .drawer-message.user{background:#638bd5}[data-theme="dark"] .drawer-input{border-color:#293246}[data-theme="dark"] .drawer-input textarea{background:#111722;border-color:#293246;color:#d1daea}[data-theme="dark"] .drawer-input button{background:#638bd5}
+[data-theme="dark"] .recommend button, [data-theme="dark"] .question-row{background:#171d2b!important;border-color:#293246!important;color:#e7edf7}
+[data-theme="dark"] .recommend button:hover, [data-theme="dark"] .question-row:hover{background:#1b2332!important}
+[data-theme="dark"] .recommend strong, [data-theme="dark"] .recommend small, [data-theme="dark"] .question-row small, [data-theme="dark"] .question-row strong{color:#e7edf7}
+[data-theme="dark"] .recommend small, [data-theme="dark"] .question-row small{color:#94a1b6}
+[data-theme="dark"] .topbar{padding-left:8px;padding-right:8px}[data-theme="dark"] .search{width:320px;height:42px;border-radius:10px;padding:0 12px}[data-theme="dark"] .content{padding:28px 8px 40px}[data-theme="dark"] .bottom{gap:16px}[data-theme="dark"] .categories{gap:12px}
+[data-theme="dark"] .toast{background:#243148}
+[data-theme="dark"] .bank-group{margin-bottom:6px}[data-theme="dark"] .bank-leaves{display:grid;gap:3px;padding:2px 0 6px 10px}[data-theme="dark"] .bank-leaf{width:100%;border:0;border-left:2px solid #293246;background:transparent;color:#9da9bc;text-align:left;padding:7px 8px;font-size:10px;border-radius:0 7px 7px 0}[data-theme="dark"] .bank-leaf span, [data-theme="dark"] .bank-leaf small{display:block}[data-theme="dark"] .bank-leaf small{color:#718096;font-size:9px;margin-top:3px}[data-theme="dark"] .bank-leaf:hover, [data-theme="dark"] .bank-leaf.active{background:#21314a;border-left-color:#638bd5;color:#91b6f5}[data-theme="dark"] .question-empty{padding:48px 24px;text-align:center;color:#aab8cd}[data-theme="dark"] .question-empty small{display:block;color:#718096;margin-top:8px}
+
+[data-theme="dark"] .theme-btn{background:#1a2332;border-color:#2f3b51;color:#bdd0ec}
+[data-theme="dark"] .concept{border-left-color:#73a7ff}[data-theme="dark"] .concept.kb-syntax{border-left-color:#62c7a5}[data-theme="dark"] .concept.kb-attention{border-left-color:#d9a45d}[data-theme="dark"] .concept p{color:#a6b2c4}[data-theme="dark"] .concept strong::before{background:#73a7ff}[data-theme="dark"] .concept.kb-syntax strong::before{background:#62c7a5}[data-theme="dark"] .concept.kb-attention strong::before{background:#d9a45d}
+[data-theme="dark"] .kb-primary{background:#638bd5;box-shadow:0 6px 16px rgba(99,139,213,.25)}[data-theme="dark"] .kb-next{background:#171d2b;color:#91b6f5;border-color:#34496b}[data-theme="dark"] .kb-next:hover{background:#21314a}
+[data-theme="dark"] .example-merged>div{background:#171d2b;border-color:#293246}[data-theme="dark"] .example-q{background:#1a2332}[data-theme="dark"] .example-a{background:#17342f;border-color:#2f5e53}[data-theme="dark"] .example-a strong{color:#78c8a9}[data-theme="dark"] .example-analysis strong{color:#8db5ff}[data-theme="dark"] .example-merged p{color:#a6b2c4}
+[data-theme="dark"] .wrong-item{background:#171d2b;border-color:#293246}[data-theme="dark"] .wrong-item:hover{background:#1b2332;border-color:#34496b}[data-theme="dark"] .wrong-num{background:#40262d;color:#e58b94}[data-theme="dark"] .wrong-copy small{color:#94a1b6}[data-theme="dark"] .wrong-item b{color:#8db5ff}[data-theme="dark"] .wrong-empty strong{color:#9aa7ba}[data-theme="dark"] .wrong-empty small{color:#718096}
+</style>
+</head>
+<body>
+<div class="main-wrap" id="mainWrap">
+<aside class="sidebar">
+<button class="brand" data-page="home"><i>&lt;/&gt;</i>java智学</button>
+<nav class="nav"><button class="active" data-page="home">⌂ 学习首页</button><button data-page="knowledge">▦ 知识学习</button><button data-page="practice">✓ 题库</button></nav>
+<div class="divider"></div><nav class="nav"><button data-page="records">◷ 学习记录</button><button data-page="profile">◎ 个人中心</button></nav>
+</aside>
+<header class="topbar"><button class="search">⌕ 搜索知识点、题目或代码...</button><div class="topright"><button class="theme-btn" id="themeToggle" title="切换主题">☾</button><button class="ai-top" id="openAI"><i>✦</i>AI助手</button><button class="profile" data-page="profile"><span class="avatar">李</span><b>李明</b></button></div></header>
+<main class="content" id="app"></main>
+</div>
+<aside class="ai-drawer" id="aiDrawer"><header class="drawer-head"><div><strong>AI助手</strong><small>Java异常学习助手</small></div><button id="closeAI">×</button></header><div class="drawer-context">当前上下文：<b id="context">学习首页</b></div><div class="drawer-messages" id="messages"><div class="drawer-message ai">你好！我可以帮你解释知识、分析代码或补全异常处理题目。</div></div><footer class="drawer-input"><textarea id="aiInput" placeholder="输入问题或粘贴 Java 代码..."></textarea><button id="sendAI">↑</button></footer></aside>
+<div class="toast" id="toast">操作成功</div>
+<script>
+const app=document.getElementById("app");
+const knowledgeModules=[
+{id:"EX-01",name:"异常的概念与体系",groups:[
+{id:"EX-01-01",name:"异常与错误的基本概念",leaves:[["EX-01-01-01","什么是异常：与返回值、错误码的区别",1],["EX-01-01-02","异常的分类维度",1]]},
+{id:"EX-01-02",name:"Throwable 继承体系",leaves:[["EX-01-02-01","Throwable / Error / Exception / RuntimeException 层次",1],["EX-01-02-02","Error 与 Exception 的边界",2]]},
+{id:"EX-01-03",name:"受检异常与非受检异常",leaves:[["EX-01-03-01","编译期检查规则（JLS 11.2）",2],["EX-01-03-02","什么时候该用受检异常",3]]},
+{id:"EX-01-04",name:"异常对象的结构",leaves:[["EX-01-04-01","类型、消息、栈轨迹三要素",2],["EX-01-04-02","cause 链与 suppressed 异常",3]]},
+{id:"EX-01-05",name:"常见内置异常",leaves:[["EX-01-05-01","运行时异常清单与触发场景",1],["EX-01-05-02","受检异常清单与典型 API",2]]}]},
+{id:"EX-02",name:"异常的捕获与处理",groups:[
+{id:"EX-02-01",name:"try-catch",leaves:[["EX-02-01-01","try-catch 基本语法与执行流程",1],["EX-02-01-02","catch 匹配顺序与子父类规则",2],["EX-02-01-03","多重捕获 multi-catch",2]]},
+{id:"EX-02-02",name:"finally",leaves:[["EX-02-02-01","finally 的执行时机",2],["EX-02-02-02","finally 与 return / break 的覆盖陷阱",3]]},
+{id:"EX-02-03",name:"try-with-resources",leaves:[["EX-02-03-01","AutoCloseable 与资源声明",2],["EX-02-03-02","关闭顺序与抑制异常",3]]},
+{id:"EX-02-04",name:"捕获后的处理动作",leaves:[["EX-02-04-01","恢复、重试、包装重抛、转换返回",3],["EX-02-04-02","包装重抛时保留 cause",2]]}]},
+{id:"EX-03",name:"异常的抛出与声明",groups:[
+{id:"EX-03-01",name:"throw",leaves:[["EX-03-01-01","throw 语句与可抛类型",1],["EX-03-01-02","重复抛出同一异常对象",3]]},
+{id:"EX-03-02",name:"throws",leaves:[["EX-03-02-01","throws 声明与调用者责任",2],["EX-03-02-02","重写方法中的异常声明限制",3]]},
+{id:"EX-03-03",name:"异常传播",leaves:[["EX-03-03-01","调用栈展开过程",3],["EX-03-03-02","栈轨迹阅读与根因定位",2],["EX-03-03-03","未捕获异常的最终去向",3]]}]},
+{id:"EX-04",name:"自定义异常与异常设计",groups:[
+{id:"EX-04-01",name:"自定义异常",leaves:[["EX-04-01-01","继承 Exception 还是 RuntimeException",2],["EX-04-01-02","自定义异常的实现要点",2]]},
+{id:"EX-04-02",name:"分层异常设计",leaves:[["EX-04-02-01","异常转译与分层边界",3],["EX-04-02-02","Spring Boot 统一异常处理",3],["EX-04-02-03","异常与统一返回码 / 事务回滚",3]]},
+{id:"EX-04-03",name:"日志与可观测性",leaves:[["EX-04-03-01","日志级别、上下文与堆栈打印",2],["EX-04-03-02","为什么不要只用 printStackTrace",2]]},
+{id:"EX-04-04",name:"反模式与易混淆点",leaves:[["EX-04-04-01","吞异常、catch Exception、用异常控流程",2],["EX-04-04-02","易混淆点辨析",2],["EX-04-04-03","异常的性能代价",3]]}]}
+];
+const cats=knowledgeModules.map(m=>({name:m.name,children:m.groups.flatMap(g=>g.leaves.map(l=>l[1]))}));
+const questions=[
+{id:"EX-Q-0001",difficulty:"示例",type:"代码补全",title:"补全代码，声明一个受检异常",meta:"编译期检查规则（JLS 11.2）",knowledgeId:"EX-01-03-01",code:"static void load() ______ IOException { }",answers:["throws"],explanation:"IOException 是受检异常，方法需要捕获它或使用 throws 声明。"},
+{id:"EX-Q-0002",difficulty:"简单",type:"代码补全",title:"补全 finally 覆盖 return 的代码",meta:"finally 与 return / break 的覆盖陷阱",knowledgeId:"EX-02-02-02",code:"static int value() {\n  try { return 1; }\n  finally { ______ 2; }\n}",answers:["return"],explanation:"finally 中的 return 会覆盖 try 中原本准备返回的值。"},
+{id:"EX-Q-0003",difficulty:"简单",type:"代码补全",title:"补全非受检异常处理说明",meta:"编译期检查规则（JLS 11.2）",knowledgeId:"EX-01-03-01",code:"RuntimeException 可以不捕获也不声明，程序仍可 ______。",answers:["编译"],explanation:"RuntimeException 属于非受检异常，不要求在编译期捕获或声明。"},
+{id:"EX-Q-0004",difficulty:"简单",type:"代码补全",title:"补全异常传播后的处理代码",meta:"调用栈展开过程",knowledgeId:"EX-03-03-01",code:"try { call(); } catch (Exception e) {\n  System.out.println(\"caught\");\n} ______ {\n  System.out.println(\"done\");\n}",answers:["finally"],explanation:"异常被 catch 捕获后，finally 仍会执行，之后程序继续执行。"},
+{id:"EX-Q-0005",difficulty:"简单",type:"代码补全",title:"补全受检异常的处理方式",meta:"编译期检查规则（JLS 11.2）",knowledgeId:"EX-01-03-01",code:"受检异常必须被 ______ 或使用 throws 声明。",answers:["捕获","catch","try-catch"],explanation:"受检异常必须显式处理：使用 try-catch 捕获，或通过 throws 交给调用者。"},
+{id:"EX-Q-0006",difficulty:"中等",type:"代码补全",title:"补全 try-with-resources 资源声明",meta:"关闭顺序与抑制异常",knowledgeId:"EX-02-03-02",code:"try (FileInputStream in = new FileInputStream(path)) {\n  read(in);\n} ______ (IOException e) {\n  log(e);\n}",answers:["catch"],explanation:"try-with-resources 会自动关闭资源，关闭阶段产生的异常可能作为 suppressed 异常保留。"},
+{id:"EX-Q-0007",difficulty:"中等",type:"代码补全",title:"补全正确的 catch 匹配顺序",meta:"catch 匹配顺序与子父类规则",knowledgeId:"EX-02-01-02",code:"try { read(); }\n______ (IOException e) { }\ncatch (Exception e) { }",answers:["catch"],explanation:"应先捕获具体的 IOException，再捕获范围更宽的 Exception。"},
+{id:"EX-Q-0008",difficulty:"困难",type:"代码补全",title:"补全重写方法的异常声明限制",meta:"重写方法中的异常声明限制",knowledgeId:"EX-03-02-02",code:"子类重写方法不能声明比父类更 ______ 的受检异常。",answers:["宽泛"],explanation:"重写方法不能扩大受检异常范围，但可以不声明或声明更具体的异常。"}];
+const questionById=Object.fromEntries(questions.map(q=>[q.id,q]));let wrongIds=new Set(JSON.parse(localStorage.getItem("zhixue-wrong")||"[]"));function saveWrong(){try{localStorage.setItem("zhixue-wrong",JSON.stringify([...wrongIds]))}catch(e){}}function addWrong(id){if(!wrongIds.has(id)){wrongIds.add(id);saveWrong()}}
+function moduleByName(name){return knowledgeModules.find(m=>m.name===name)||knowledgeModules[0]}
+function groupByName(module,name){return module.groups.find(g=>g.name===name)}
+function leafByName(module,name){return module.groups.flatMap(g=>g.leaves).find(l=>l[1]===name)}
+const knowledgeContent = {
+  "什么是异常：与返回值、错误码的区别": {
+    concept: '异常是方法无法正常完成时，中断正常控制流并把错误信息沿调用栈向上传递的机制。相比返回错误码，异常不能被调用方"忘记检查"，且自带类型与栈轨迹，能跨多层传播。',
+    syntax: '抛出：用 throw 抛出一个 Throwable 实例；处理：调用方用 try-catch 捕获，或继续用 throws 声明，把处理责任继续上抛。',
+    attention: '异常适合"出错后一般无法继续"的场景；返回错误码适合高频、可预期的分支。混用会破坏一致性，团队内应约定统一风格。',
+    code: `public int divide(int a, int b) {
+    if (b == 0) {
+        throw new IllegalArgumentException("除数不能为0");
+    }
+    return a / b;
+}`,
+    q: '为什么推荐用异常而不是返回 -1 表示除零错误？',
+    a: '返回 -1 可能被调用方忽略，程序带着错误值继续运行；异常会强制中断流程，并携带类型、消息与栈轨迹，问题更早暴露。',
+    analysis: '这段代码在进入除法前先检查除数：b 为 0 时抛 IllegalArgumentException，而不是返回一个魔法值。两者本质区别在于"失败能否被忽略"——返回 -1 只是约定，调用方完全可以不检查；异常则会中断执行，直到有人捕获。用异常把"出错了"和"正常结果"分开表达，能让错误更早暴露、更难被静默吞掉。'
+  },
+  "异常的分类维度": {
+    concept: '异常可按编译器是否检查分为受检/非受检；也可按来源分为 JVM 层错误（Error）、程序缺陷（RuntimeException）、外部环境问题（受检异常）、业务规则异常（自定义异常）。',
+    syntax: '受检异常必须捕获或声明（throws）；非受检异常（Error 与 RuntimeException 及其子类）不强制处理，编译器不做检查。',
+    attention: '分类决定的是"谁必须处理"，而不是把异常划成三六九等；判断一个异常是否受检，只看它是不是 Error 或 RuntimeException 的子类。',
+    code: `// 受检异常：必须处理
+void read() throws IOException { }
+
+// 非受检异常：可处理也可不处理
+void parse() { throw new IllegalArgumentException(); }`,
+    q: 'IOException 和 NullPointerException 分别属于哪一类？',
+    a: 'IOException 是受检异常（必须捕获或声明）；NullPointerException 是 RuntimeException 的子类，属于非受检异常。',
+    analysis: '上面两段代码展示了分类的差异：read() 声明 throws IOException，因为 IOException 是受检异常，不声明就编译不过；parse() 抛 IllegalArgumentException 却无需任何声明，因为它是 RuntimeException 子类。分类的实用价值在于编译期约束——受检异常强迫调用方思考"这里失败了该怎么办"，非受检异常则把责任交给代码正确性本身。'
+  },
+  "Throwable / Error / Exception / RuntimeException 层次": {
+    concept: '所有可抛出对象都继承 java.lang.Throwable。Throwable 有两个直接子类：Error 与 Exception；RuntimeException 继承 Exception，属非受检异常。',
+    syntax: '受检异常 = Exception 中排除 RuntimeException 及其子类之后的部分；Error 与 RuntimeException 都是非受检异常。',
+    attention: '判断某个异常是否受检，只看它是不是 Error 或 RuntimeException 的子类型，不要靠"名字里有没有 Runtime"去猜。',
+    code: `Throwable
+├── Error          // JVM 严重问题，不应捕获
+└── Exception
+    ├── RuntimeException  // 非受检
+    └── IOException 等     // 受检`,
+    q: 'RuntimeException 是受检异常还是非受检异常？',
+    a: '非受检异常。它是 Exception 的子类，但编译器不强制捕获或声明。',
+    analysis: '这张树图是理解整个异常体系的关键：Throwable 之下分 Error 和 Exception 两支。Error 表示 JVM 层面的严重问题，Exception 表示程序可处理的问题；Exception 再分出 RuntimeException（非受检）和其余受检异常。记住"Error 和 RuntimeException 都免检"，就抓住了编译期检查规则的全部要点。'
+  },
+  "Error 与 Exception 的边界": {
+    concept: 'Error 表示 JVM 资源耗尽、链接失败等不可恢复问题（如 OutOfMemoryError、StackOverflowError），业务代码不应捕获；Exception 表示程序可以处理的问题。',
+    syntax: '捕获 Throwable 会连 Error 一起兜住，通常是不合理的写法；应只捕获具体的 Exception 类型。',
+    attention: '不要写 catch (Throwable t) 去吞 Error；内存、栈溢出等问题应让其暴露并终止，而不是"捕获后继续跑"。',
+    code: `// 不推荐：连 Error 一起捕获
+try { run(); }
+catch (Throwable t) { /* 危险 */ }`,
+    q: '捕获 OutOfMemoryError 再继续运行，为什么通常没有意义？',
+    a: 'OOM 表示堆已耗尽，捕获后程序很难恢复一致状态，继续运行可能立刻再次崩溃，应让它终止并排查根因。',
+    analysis: 'catch (Throwable t) 会把 Error 也捕获进来，但 Error 代表的是 JVM 层面的不可恢复故障——比如内存耗尽、栈溢出。这类问题发生时进程往往已处于不稳定状态，强行"抢救"只会掩盖问题。正确边界是：Exception 可以处理，Error 应当放行、让它终止并留下现场，再去排查根因。'
+  },
+  "编译期检查规则（JLS 11.2）": {
+    concept: '方法体中可能抛出的受检异常，必须被 catch 捕获或写进 throws 子句，否则编译失败；非受检异常无此要求。',
+    syntax: '编译器典型报错：unreported exception; must be caught or declared to be thrown；构造器和方法遵循同一规则。',
+    attention: 'throws 只表示"可能抛出"，不代表每次调用都发生；throw new Exception() 这种直接抛 Exception 的写法同样受检查。',
+    code: `// 编译错误：IOException 未被捕获或声明
+void read() {
+    new FileInputStream("a.txt");
+}
+
+// 正确：声明或捕获
+void read() throws IOException {
+    new FileInputStream("a.txt");
+}`,
+    q: '下面代码为什么编译不过？void f() { throw new Exception(); }',
+    a: 'Exception 是受检异常，方法既没捕获也没在签名上声明 throws，违反 JLS 11.2 的编译期检查规则。',
+    analysis: '第一段代码里 new FileInputStream 会抛 FileNotFoundException（IOException 的子类），既没捕获也没声明，于是编译器报 unreported exception。第二段加上 throws IOException 后，处理责任被上抛给调用者，编译通过。这条规则的目的是把"可能失败"显式写进契约，让调用方无法忽略。'
+  },
+  "什么时候该用受检异常": {
+    concept: '调用方能够且应该恢复/决策时用受检异常（如文件不存在→上层决定重试或提示）；编程错误、参数非法用非受检异常。',
+    syntax: '判断标准：业务可恢复 → 受检异常；编程缺陷 → 非受检异常；拿不准时优先选择非受检异常，减少调用点负担。',
+    attention: '滥用受检异常会让每个调用点都写一堆 catch，API 变得难用；关键问题是"调用方能否合理处理"。',
+    code: `// 可恢复：文件不存在由调用方决策
+String readConfig() throws IOException { ... }
+
+// 编程错误：参数非法
+void setAge(int age) {
+    if (age < 0) throw new IllegalArgumentException();
+}`,
+    q: '"用户名重复"这种业务错误用受检还是非受检异常？',
+    a: '若调用方需要据此提示用户换名字，属于可恢复的业务规则，可用受检异常或返回业务结果；纯粹编程校验用非受检异常。',
+    analysis: '选择受检还是非受检，看的是"调用方有没有办法处理"。文件不存在，调用方可以重试或提示用户，所以 IOException 用受检异常强制处理；年龄传负数属于代码写错了，调用方无法补救，用 IllegalArgumentException 直接暴露即可。把受检异常留给真正可恢复的场景，API 才会清爽。'
+  },
+  "类型、消息、栈轨迹三要素": {
+    concept: '异常对象三要素：类型（getClass().getName()）回答"哪类问题"，消息（getMessage()）回答"什么问题"，栈轨迹（getStackTrace()/printStackTrace()）回答"在哪里发生"。',
+    syntax: 'e.getMessage() 取消息；e.getStackTrace() 返回 StackTraceElement 数组；printStackTrace() 直接打印到标准错误流。',
+    attention: '排查时先看类型和栈轨迹第一行，再沿 at 帧定位；消息是给人看的，不要依赖它做逻辑判断。',
+    code: `catch (IOException e) {
+    System.out.println(e.getClass().getName()); // java.io.FileNotFoundException
+    System.out.println(e.getMessage());         // 文件不存在
+    e.printStackTrace();                        // 栈轨迹
+}`,
+    q: '一条异常日志里，"哪类问题 / 什么问题 / 在哪里发生"分别对应什么？',
+    a: '类型回答哪类问题，消息回答什么问题，栈轨迹回答在哪里发生。',
+    analysis: '一个异常对象携带三样信息：类型（如 FileNotFoundException）告诉你问题类别；消息（如"文件不存在"）说明具体是什么问题；栈轨迹（一串 at 行）指出发生在哪个类的哪一行。排查时通常先看类型判断方向，再看栈轨迹定位代码，最后用消息确认细节。三要素各司其职，缺一不可。'
+  },
+  "cause 链与 suppressed 异常": {
+    concept: 'cause 表示"由哪个底层异常引起"，形成 Caused by 链；suppressed 用于 try-with-resources 中 close 抛出的次要异常。',
+    syntax: '构造器传入 cause：throw new ServiceException(msg, e)；读取根因：getCause()；被抑制异常用 getSuppressed()。',
+    attention: '包装异常时务必保留 cause，否则排错只剩一句字符串；suppressed 不覆盖主异常，但日志里要一并查看。',
+    code: `try {
+    read();
+} catch (IOException e) {
+    throw new ServiceException("读取失败", e); // 保留 cause
+}`,
+    q: 'Caused by 段和 Suppressed 段分别表示什么？',
+    a: 'Caused by 是异常链中的根因（底层异常）；Suppressed 是 try-with-resources 中资源关闭时被抑制的次要异常。',
+    analysis: '包装异常时把原始异常作为第二个参数传入构造器，就形成了异常链：外层 ServiceException 的 getCause() 指向内层 IOException，日志里打印为 Caused by。这保证了根因不丢失。而 suppressed 是另一回事——TWR 关闭资源时若 close 也失败，该异常被"抑制"挂到主异常上，既不让它覆盖主异常，又保留了完整现场。'
+  },
+  "运行时异常清单与触发场景": {
+    concept: '运行时异常是 RuntimeException 子类，由程序缺陷引起，编译器不强制处理。',
+    syntax: '常见触发：NullPointerException 对 null 调用方法或拆箱；ArrayIndexOutOfBoundsException 数组下标越界；ClassCastException 向下转型类型不匹配；NumberFormatException 字符串转数字失败；ArithmeticException 整数除零；IllegalArgumentException 参数不合法；IllegalStateException 对象状态不允许；UnsupportedOperationException 调用未实现的操作。',
+    attention: '运行时异常是"代码写错了"的信号，优先修代码而不是到处 try-catch 掩盖。',
+    code: `String s = null;
+int n = s.length();          // NullPointerException
+int x = Integer.parseInt("x"); // NumberFormatException
+int y = 10 / 0;              // ArithmeticException`,
+    q: '对 null 引用调用方法会抛出哪个运行时异常？',
+    a: 'NullPointerException。',
+    analysis: '这些运行时异常几乎都源于同一件事——代码本身的缺陷：对 null 调用方法、把非数字字符串转数字、整数除零。它们不被编译器强制处理，所以一旦出现往往直接中断程序。应对方式是修掉产生异常的条件（判空、校验格式、先判断再除），而不是在调用处层层捕获。'
+  },
+  "受检异常清单与典型 API": {
+    concept: '受检异常是 Exception 中排除 RuntimeException 后的部分，代表外部环境问题，调用方必须处理。',
+    syntax: '常见受检异常：IOException（含 FileNotFoundException）、SQLException、InterruptedException、ClassNotFoundException、CloneNotSupportedException。',
+    attention: '涉及 I/O、数据库、线程中断、反射/克隆等 API 时，先查方法签名是否需要 throws 处理，编译器会替你兜底。',
+    code: `new FileInputStream("a.txt");     // FileNotFoundException
+Thread.sleep(1000);            // InterruptedException
+Class.forName("com.Demo");     // ClassNotFoundException`,
+    q: 'Thread.sleep 为什么要求处理 InterruptedException？',
+    a: '因为 sleep 会抛出受检异常 InterruptedException，表示线程被中断，调用方需要处理或声明。',
+    analysis: '这三行各自对应一类受检异常：文件不存在抛 FileNotFoundException，线程休眠被中断抛 InterruptedException，反射加载类失败抛 ClassNotFoundException。它们都源于"外部环境不可控"，所以编译器要求调用方显式处理。调用这些 API 时，IDE 会直接提示需要 try-catch 或 throws，跟着提示补上即可。'
+  },
+  "try-catch 基本语法与执行流程": {
+    concept: 'try 包裹可能异常的代码；匹配到 catch 后执行该块，再执行 try-catch 之后的语句；没有匹配则向上传播。',
+    syntax: 'try 中异常点之后的语句不再执行；catch 可有多个；finally 无论是否异常都会执行。',
+    attention: 'catch 里要有实际处理动作，空 catch 等于吞异常。',
+    code: `try {
+    int r = 10 / 0;        // 抛异常，后面的语句不执行
+    System.out.println("不会执行");
+} catch (ArithmeticException e) {
+    System.out.println("除数不能为0");
+}
+System.out.println("继续执行");`,
+    q: 'try 中抛出异常后，异常点之后的语句还会执行吗？',
+    a: '不会。控制流直接跳到匹配的 catch 块，异常点之后的语句被跳过。',
+    analysis: '执行到 10/0 时抛 ArithmeticException，try 中后面的打印被跳过，控制流直接进入 catch，输出"除数不能为0"，随后继续执行 try-catch 之后的"继续执行"。关键在于：异常一旦抛出，try 剩余语句就作废，程序跳到第一个匹配的 catch，处理完再回到正常流程。'
+  },
+  "catch 匹配顺序与子父类规则": {
+    concept: '多个 catch 自上而下匹配，第一个匹配的生效，后面的跳过；子类异常必须写在父类之前。',
+    syntax: 'catch (Exception) 在 catch (IOException) 之前会编译报错：exception IOException has already been caught。',
+    attention: 'catch (Exception e) 连受检带非受检一网打尽，通常意味着处理逻辑没想清楚。',
+    code: `try { read(); }
+catch (FileNotFoundException e) { }  // 子类在前
+catch (IOException e) { }            // 父类在后`,
+    q: '把 catch (Exception) 写在 catch (IOException) 前面会怎样？',
+    a: '编译错误：IOException 已经被 Exception 捕获，属于 unreachable catch。',
+    analysis: 'catch 按书写顺序自上而下匹配，第一个匹配的就生效。FileNotFoundException 是 IOException 的子类，所以必须写在前面；若把更宽的 IOException 或 Exception 写在前，后面的子类 catch 就永远够不着，编译器直接报"already been caught"。这强迫你把具体异常放前面、宽泛异常放后面兜底。'
+  },
+  "多重捕获 multi-catch": {
+    concept: 'Java 7+ 用一条 catch 捕获多个无继承关系的异常，减少重复代码。',
+    syntax: '写法：catch (IOException | SQLException e)；参数隐式 final，不能重新赋值。',
+    attention: '并列类型之间不能有继承关系；两个异常的处理逻辑要一致才适合合并。',
+    code: `try {
+    doWork();
+} catch (IOException | SQLException e) {
+    log.error("操作失败", e);
+}`,
+    q: 'catch (IOException | FileNotFoundException e) 为什么编译报错？',
+    a: 'FileNotFoundException 是 IOException 的子类，multi-catch 中并列类型不能有继承关系。',
+    analysis: 'multi-catch 用竖线把多个异常类型并列在同一条 catch 里，前提是这些类型互不继承。FileNotFoundException 是 IOException 的子类，它已经被 IOException 覆盖，再并列就是冗余，编译器会报错。当多种异常需要做同一件事（比如都记录日志）时，multi-catch 能消除重复的 catch 块。'
+  },
+  "finally 的执行时机": {
+    concept: 'finally 在 try 正常结束、抛异常、执行 return/break/continue 时都会执行；只有 System.exit、JVM 崩溃等不执行。',
+    syntax: '语法：try { } finally { }（可以没有 catch）；finally 用于释放资源、恢复状态。',
+    attention: '不要在 finally 里写 return 或抛异常，否则会覆盖原控制流。',
+    code: `try {
+    return;
+} finally {
+    System.out.println("仍会执行");
+}`,
+    q: '哪些情况下 finally 不会执行？',
+    a: 'System.exit()、JVM 崩溃、进程被强制终止等极端情况。',
+    analysis: 'finally 的意义在于"无论如何都要收尾"——正常返回、抛异常、甚至 return 提前退出，finally 都会执行。上面代码即使 try 里直接 return，finally 里的打印依然会输出。唯一的例外是 System.exit() 或 JVM 崩溃这类进程被直接终止的情况，此时连 finally 都来不及执行。'
+  },
+  "finally 与 return / break 的覆盖陷阱": {
+    concept: 'finally 中的 return 会覆盖 try/catch 已确定的返回值，并能吞掉正在传播的异常。',
+    syntax: 'return 表达式在进入 finally 之前已求值；finally 改基本类型局部变量不影响已确定的返回值。',
+    attention: '避免在 finally 里 return / throw / break / continue，否则结果难以预料。',
+    code: `static int f() {
+    try { return 1; }
+    finally { return 2; }   // 覆盖为 2
+}
+System.out.println(f());   // 输出 2`,
+    q: 'try 里 return 1、finally 里 return 2，方法返回几？',
+    a: '返回 2，finally 中的 return 覆盖了 try 的返回值。',
+    analysis: '这个方法最后返回 2 而不是 1：try 里的 return 1 先确定了返回值，但 finally 里的 return 2 又把它覆盖了。同理，finally 里抛异常会覆盖正在传播的异常。另一个细节是，return 后面的表达式在进 finally 之前就已求值，所以 finally 里修改局部变量并不影响那个已经算好的返回值。'
+  },
+  "AutoCloseable 与资源声明": {
+    concept: 'try-with-resources（TWR）自动关闭资源，资源类必须实现 AutoCloseable（Closeable 是其子接口）。',
+    syntax: '写法：try (资源声明) { }；括号内可声明多个资源；Java 9+ 可用 effectively final 变量。',
+    attention: '资源变量在 try 块内隐式 final，不能重新赋值；关闭顺序是声明顺序的逆序。',
+    code: `try (FileInputStream in = new FileInputStream("a.txt");
+     FileOutputStream out = new FileOutputStream("b.txt")) {
+    copy(in, out);
+} // 自动按逆序关闭 out、in`,
+    q: 'TWR 要求资源类实现哪个接口？',
+    a: 'AutoCloseable（Closeable 是其子接口，close() 抛出 IOException）。',
+    analysis: '把资源声明写在 try 后面的括号里，Java 会在块结束时自动调用 close() 释放资源，不用再手写 finally。这里声明了两个资源 in 和 out，块结束后会按声明顺序的逆序自动关闭 out、in。资源类必须实现 AutoCloseable，这是 TWR 的硬性前提。'
+  },
+  "关闭顺序与抑制异常": {
+    concept: '多个资源按声明顺序的逆序关闭；try 块与 close 同时抛异常时，try 的异常继续传播，close 的异常被标记为 suppressed。',
+    syntax: '用 Throwable.getSuppressed() 读取被抑制的异常；关闭顺序为后声明的先关闭。',
+    attention: '被抑制异常不覆盖主异常，但日志里要一并查看，别漏掉关闭阶段的问题。',
+    code: `try (A a = new A(); B b = new B()) {
+    throw new RuntimeException("body");
+} // close 抛的异常进 getSuppressed()`,
+    q: 'try 块和 close() 同时抛异常，哪个会被抑制？',
+    a: 'close() 抛出的异常被抑制（suppressed），try 块的异常继续向外传播。',
+    analysis: '当 try 块先抛异常、随后 close() 也抛异常时，两个异常不能同时传播。Java 规定主异常（try 块的）继续向外抛，close() 的异常被挂到主异常上标记为 suppressed。这样既保住了"业务上真正的错误"，又没有丢资源关闭阶段的异常——用 getSuppressed() 就能把它取出来看。'
+  },
+  "恢复、重试、包装重抛、转换返回": {
+    concept: '捕获后做什么取决于当前层是否具备处理能力：能恢复就恢复/重试，不能就包装后重抛。',
+    syntax: '常用动作：恢复默认值、有限次数重试、包装成业务异常重抛、转换为返回码。',
+    attention: '不能"记个日志继续往下走"，这会把故障静默，破坏数据一致性。',
+    code: `try {
+    save(order);
+} catch (SQLException e) {
+    throw new ServiceException("保存订单失败", e); // 包装重抛
+}`,
+    q: '当前层无法处理异常时，正确的做法是什么？',
+    a: '包装成更合适的异常并重抛，同时保留原始异常作为 cause。',
+    analysis: '捕获异常后有四类常见动作：恢复（给默认值）、重试（有限次数）、包装重抛（转成上层能理解的异常）、转换返回（把异常转成返回值）。关键判断是"当前层能不能处理"——能就处理，不能就包装重抛，绝不"记个日志继续往下走"，否则错误状态会悄悄蔓延。'
+  },
+  "包装重抛时保留 cause": {
+    concept: '包装异常时保留根因：throw new ServiceException("保存用户失败", e)。',
+    syntax: '错误写法 throw new RuntimeException(e.getMessage()) 会断掉异常链。',
+    attention: '保留 cause 才能让上层看到完整 Caused by 链，定位真正的根因。',
+    code: `catch (IOException e) {
+    // 正确：保留 cause
+    throw new ServiceException("读取失败", e);
+}`,
+    q: 'throw new RuntimeException(e.getMessage()) 有什么问题？',
+    a: '只保留了消息字符串，丢失了原始异常对象和栈轨迹，异常链断裂，排错困难。',
+    analysis: '包装重抛时要把原始异常作为第二个参数传进构造器，这样新的 ServiceException 内部保存了 cause，日志里能看到完整的 Caused by 链。若只传 e.getMessage()，就只剩一句字符串，原始栈轨迹和异常类型全部丢失，上层根本定位不到真正的出错位置。'
+  },
+  "throw 语句与可抛类型": {
+    concept: 'throw 后必须是 Throwable 实例；throw null 会抛 NPE。',
+    syntax: '写法：throw new XxxException("消息")；抛受检异常同样受"捕获或声明"约束。',
+    attention: '不要 throw 非 Throwable 对象（编译错误）；不要依赖 throw null 的诡异行为。',
+    code: `void check(int x) {
+    if (x < 0) throw new IllegalArgumentException("x 不能为负");
+}`,
+    q: 'throw null 会发生什么？',
+    a: '抛出 NullPointerException。',
+    analysis: 'throw 后面必须跟一个 Throwable 实例，new IllegalArgumentException("x 不能为负") 就是构造并抛出一个异常对象。如果写 throw null，运行时会抛出 NullPointerException——因为 Java 内部会对抛出对象做非空校验。受检异常被 throw 后，同样要满足"捕获或声明"。'
+  },
+  "重复抛出同一异常对象": {
+    concept: '异常对象可以复用，但栈轨迹是创建时填充的，重复 throw 会让栈轨迹指向旧位置。',
+    syntax: '栈轨迹在异常构造时填充，重新 throw 不刷新；需要新栈轨迹时 new 新异常或调 fillInStackTrace()。',
+    attention: '排错时旧栈轨迹会误导人，指向第一次抛出而非当前抛出点。',
+    code: `Exception e = new Exception("a");
+try { throw e; } catch (Exception ex) { }
+try { throw e; } catch (Exception ex) { ex.printStackTrace(); } // 仍是旧栈`,
+    q: '同一个异常对象抛两次，栈轨迹会更新吗？',
+    a: '不会，栈轨迹在创建时填充，重复抛出仍指向旧位置。',
+    analysis: '异常对象的栈轨迹在它被 new 出来的那一刻就固定了。同一个对象第一次 throw 后，栈轨迹记录的是第一次的抛出点；第二次再 throw 同一个对象，栈轨迹并不会刷新，仍指向旧位置。排错时这会严重误导人——所以需要新栈轨迹时，要么 new 新异常，要么调 fillInStackTrace() 重填。'
+  },
+  "throws 声明与调用者责任": {
+    concept: 'throws 把处理责任转移给调用者；声明的是"可能抛出"。',
+    syntax: 'main 也可以 throws，此时交给 JVM 打印栈并终止。',
+    attention: 'throws 列得越宽，调用者负担越重；只声明真正可能抛出的异常。',
+    code: `void load() throws IOException {
+    new FileInputStream("a.txt");
+}
+// 调用者必须处理或继续 throws`,
+    q: '方法声明 throws IOException 后，调用者有哪些选择？',
+    a: '调用者可以 try-catch 捕获，也可以继续在签名上 throws 声明，把责任再上抛。',
+    analysis: '方法声明 throws IOException，表示"我可能抛这个异常，但我不处理，交给调用者"。调用者拿到责任后有两个选择：自己 try-catch 捕获处理，或者继续在自己的签名上写 throws，把责任再往上抛。责任一层层上抛，最终要么有人捕获，要么抛到 main 交给 JVM 打印栈并终止。'
+  },
+  "重写方法中的异常声明限制": {
+    concept: '子类重写方法不能抛出比父类更宽泛的受检异常，可以不抛或抛更窄的；对非受检异常无限制。',
+    syntax: '父类 throws IOException，子类可 throws FileNotFoundException，但不能 throws Exception。',
+    attention: '该规则保证里氏替换：调用方按父类契约准备即可；接口实现同理。',
+    code: `class P { void f() throws IOException { } }
+class C extends P {
+    @Override void f() throws FileNotFoundException { } // 合法（更窄）
+}`,
+    q: '父类方法 throws IOException，子类重写时声明 throws Exception 合法吗？',
+    a: '不合法，编译错误：不能抛出比父类更宽泛的受检异常。',
+    analysis: '父类 f() 声明 throws IOException，调用方只需要准备处理 IOException。子类重写时若声明 throws Exception，等于扩大了契约——调用方按父类类型使用子类对象时，会突然冒出一个没准备的异常。为保证里氏替换，重写方法只能缩小或不扩大受检异常范围：throws FileNotFoundException 合法，throws Exception 编译错误。'
+  },
+  "调用栈展开过程": {
+    concept: '异常从抛出点开始，逐层向上寻找匹配的 catch，途经的每个方法帧依次出栈；出栈过程中 finally 会执行。',
+    syntax: '匹配规则：从最内层 catch 开始，找不到就继续向调用者传播；每一层的 finally 都会执行。',
+    attention: '理解栈展开是定位异常的关键：异常在哪一层被捕获，哪一层 finally 执行。',
+    code: `void a() { b(); }
+void b() { c(); }
+void c() { throw new RuntimeException(); }
+// 异常从 c 抛出，沿 b、a 向上找 catch`,
+    q: '异常在方法 c 抛出、方法 a 才捕获，传播路径是什么？',
+    a: 'c → b → a，逐层向上寻找匹配的 catch，途经方法的 finally 依次执行。',
+    analysis: '异常在 c 中抛出后，JVM 先在 c 里找匹配的 catch，找不到就退出 c 的栈帧、进入 b，再找不到进入 a……这个过程叫"栈展开"。每退出一层，该层的 finally 都会先执行。直到某层有匹配的 catch 才停下处理，否则一直展开到 main，最终交给 JVM 终止线程。'
+  },
+  "栈轨迹阅读与根因定位": {
+    concept: '栈轨迹第一行是异常类型+消息；at 行自上而下是"抛出点→入口"；先找第一个属于自己项目包的帧。',
+    syntax: '格式：类名.方法名(文件名:行号)；Caused by 段才是根因。',
+    attention: '遇到 InvocationTargetException、UndeclaredThrowableException 等包装异常，必须继续看 cause。',
+    code: `Exception in thread "main" java.lang.NullPointerException
+    at com.demo.User.getName(User.java:42)  // 先看这行
+    at com.demo.Main.main(Main.java:10)`,
+    q: '阅读栈轨迹时，优先看哪一帧？',
+    a: '第一个属于自己项目包名的帧，那一行通常就是真正出问题的地方。',
+    analysis: '读栈轨迹别从头到尾硬看。第一行是异常类型和消息，at 行按"抛出点到入口"的顺序排列。真正的技巧是：先找到第一个属于你自己项目包名（如 com.demo）的帧——这一行通常就是出错代码。它上面的帧多是框架调用，下面的帧是 main 或线程入口。若有 Caused by 段，最底层的才是根因。'
+  },
+  "未捕获异常的最终去向": {
+    concept: '线程出现未捕获异常时，交给 Thread.UncaughtExceptionHandler；默认实现打印栈并终止该线程（不是整个 JVM）。',
+    syntax: '可自定义：Thread.setDefaultUncaughtExceptionHandler()。',
+    attention: '子线程崩溃不影响主线程；主线程异常才会导致程序结束。',
+    code: `Thread t = new Thread(() -> { throw new RuntimeException(); });
+t.setUncaughtExceptionHandler((th, e) -> log.error("线程异常", e));
+t.start();`,
+    q: '子线程抛出未捕获异常，主线程会跟着终止吗？',
+    a: '不会，默认只终止抛出异常的该线程；主线程异常才会导致程序结束。',
+    analysis: '异常一路传播到线程最外层仍没人捕获时，就交给该线程的 UncaughtExceptionHandler 处理。默认处理器只打印栈并终止"当前线程"，其它线程照常运行——所以子线程崩了，主线程并不会跟着挂。若要统一兜底，可以用 setDefaultUncaughtExceptionHandler 注册一个全局处理器记录日志。'
+  },
+  "继承 Exception 还是 RuntimeException": {
+    concept: '业务上可恢复、要求调用方显式处理 → 继承 Exception；编程错误、调用方无法处理 → 继承 RuntimeException。',
+    syntax: 'class XxxException extends Exception（受检）或 extends RuntimeException（非受检）。',
+    attention: '团队内要统一，不能同一项目两种风格混用。',
+    code: `public class BusinessException extends Exception { }        // 受检
+public class IllegalParamException extends RuntimeException { } // 非受检`,
+    q: '参数校验失败应该继承哪个异常类？',
+    a: '属于编程错误、调用方无法恢复，继承 RuntimeException（或直接抛 IllegalArgumentException）。',
+    analysis: '自定义异常继承哪个父类，决定了它受不受编译期检查。可恢复的业务错误（如余额不足）继承 Exception，强迫调用方处理；编程错误（如参数非法）继承 RuntimeException，让它自然暴露。判断标准依旧是"调用方能否合理处理"——参数校验失败调用方无法补救，所以选非受检。'
+  },
+  "自定义异常的实现要点": {
+    concept: '至少提供 (String message) 与 (String message, Throwable cause) 两个构造器；类名以 Exception 结尾。',
+    syntax: '实现 Serializable 时建议写 serialVersionUID；需要业务字段（错误码、订单号）时加字段与 getter。',
+    attention: '不要为了"显得规范"造一堆没语义的异常，每个异常都应对应一类真实错误。',
+    code: `public class OrderException extends RuntimeException {
+    public OrderException(String msg) { super(msg); }
+    public OrderException(String msg, Throwable cause) { super(msg, cause); }
+}`,
+    q: '自定义异常至少需要提供哪两个构造器？',
+    a: '(String message) 和 (String message, Throwable cause)。',
+    analysis: '一个合格的自定义异常至少要能传消息、能传根因，所以提供 (String message) 和 (String message, Throwable cause) 两个构造器是标配——后者用于包装重抛时保留 cause。若还要携带错误码、订单号等业务信息，再加对应字段和 getter。类名以 Exception 结尾，一眼可辨。'
+  },
+  "异常转译与分层边界": {
+    concept: 'DAO 层把 SQLException 转译为数据访问异常，Service 层转译为业务异常，Controller 层统一转成响应。',
+    syntax: '每层只处理"这一层能处理"的异常，其余包装后上抛；转译时保留 cause。',
+    attention: '不要在最底层就 catch 掉所有异常并吞掉；分层转译要保留 cause。',
+    code: `// DAO 层
+try { query(); } catch (SQLException e) {
+    throw new DataAccessException("查询失败", e);
+}`,
+    q: 'SQLException 应该在 DAO 层还是 Controller 层处理？',
+    a: '在 DAO 层转译为数据访问异常，Controller 层只处理业务异常，各层各司其职。',
+    analysis: '分层架构里，每一层只说自己的"语言"：DAO 层接触 SQLException，就把它转译成 DataAccessException 再上抛；Service 层再转译成 BusinessException；Controller 层统一转成响应体。这样上层不用关心底层的数据库细节。转译时保留 cause，根因才不会丢。'
+  },
+  "Spring Boot 统一异常处理": {
+    concept: '@RestControllerAdvice + @ExceptionHandler 集中处理异常，配合统一返回体；业务异常里带 code 直接映射。',
+    syntax: '@ExceptionHandler(BusinessException.class) 方法返回统一响应体。',
+    attention: 'Spring 相关内容只作应用案例，核心考点仍是 Java 异常本身。',
+    code: `@RestControllerAdvice
+public class GlobalExceptionHandler {
+    @ExceptionHandler(BusinessException.class)
+    public Result handle(BusinessException e) {
+        return Result.fail(e.getCode(), e.getMessage());
+    }
+}`,
+    q: 'Spring 中集中处理 Controller 抛出的异常用哪个注解？',
+    a: '@RestControllerAdvice 配合 @ExceptionHandler。',
+    analysis: '用 @RestControllerAdvice 定义一个全局异常处理器，再用 @ExceptionHandler 指定要拦截的异常类型，就能把散落在各 Controller 的 try-catch 收拢到一处，统一返回 Result.fail(code, message)。业务异常里带上 code，就能直接映射成接口返回码，前端据此统一处理。这是 Java 异常在框架层的典型应用。'
+  },
+  "异常与统一返回码 / 事务回滚": {
+    concept: '@Transactional 默认只对 RuntimeException 与 Error 回滚，抛受检异常需 rollbackFor = Exception.class。',
+    syntax: '接口层统一 code/message；事务回滚按异常类型决定。',
+    attention: '受检异常默认不回滚是常见坑，跨层事务场景务必显式声明 rollbackFor。',
+    code: `@Transactional(rollbackFor = Exception.class)
+public void save() throws IOException { ... }`,
+    q: '@Transactional 默认对受检异常会回滚吗？',
+    a: '不会，默认只对 RuntimeException 和 Error 回滚，受检异常需显式 rollbackFor。',
+    analysis: 'Spring 事务默认只在遇到 RuntimeException 或 Error 时回滚——这是很多人踩过的坑：方法抛了受检异常，事务却不回滚，数据被提交了一半。要让受检异常也触发回滚，必须显式写 @Transactional(rollbackFor = Exception.class)。理解这一点，才能在跨层事务里避免"以为回滚了其实没有"的问题。'
+  },
+  "日志级别、上下文与堆栈打印": {
+    concept: 'ERROR 记异常对象与关键业务参数，WARN 记可恢复问题，DEBUG 记细节；一条合格日志要能回答"谁、做什么、什么参数、什么异常"。',
+    syntax: '写法：log.error("保存订单失败, orderId={}", id, e)；把异常对象作为最后参数。',
+    attention: '日志要带上业务上下文（用户 ID、订单号），否则只有堆栈无法复现问题。',
+    code: `catch (SQLException e) {
+    log.error("保存订单失败, orderId={}", order.getId(), e);
+}`,
+    q: '一条合格的 ERROR 日志应包含哪些信息？',
+    a: '谁、做了什么、关键参数、异常对象（含栈轨迹）。',
+    analysis: '日志不是越少越好，也不是越多越好。ERROR 级别要记异常对象和关键业务参数——比如"哪个订单保存失败了"；把异常对象 e 作为最后一个参数传给 log.error，日志框架会自动打印完整栈轨迹。有了"谁、做什么、什么参数、什么异常"这四要素，事后才能复现和定位。'
+  },
+  "为什么不要只用 printStackTrace": {
+    concept: 'printStackTrace 输出到 stderr，没有时间/级别/上下文，生产环境常被丢弃、无法被日志系统采集。',
+    syntax: '应传异常对象给日志框架：log.error("msg", e)。',
+    attention: '只 printStackTrace 会让异常"消失"在控制台里，排查时毫无线索。',
+    code: `// 反例
+catch (Exception e) { e.printStackTrace(); }
+// 正确
+catch (Exception e) { log.error("操作失败", e); }`,
+    q: 'printStackTrace 相比日志框架差在哪？',
+    a: '无时间、级别、上下文，输出到 stderr 且不被日志系统采集。',
+    analysis: 'printStackTrace 只是把栈打到标准错误流，没有时间戳、没有级别、没有业务上下文，生产环境里往往被重定向或丢弃，也没法被日志平台采集检索。正确做法是把异常对象交给日志框架（log.error("操作失败", e)），这样既保留了栈，又带上了时间、级别和可检索性。'
+  },
+  "吞异常、catch Exception、用异常控流程": {
+    concept: '空 catch、只 printStackTrace、catch (Exception e) 一把抓、用异常做正常分支、catch 后 return null 掩盖失败，都是反模式。',
+    syntax: '正确做法：捕获具体异常、记录日志、必要时包装重抛。',
+    attention: '吞异常会让故障静默，程序带着错误状态继续运行。',
+    code: `// 反例
+try { save(order); } catch (Exception e) { }
+// 正确
+try { save(order); } catch (SQLException e) {
+    log.error("保存失败", e);
+    throw new ServiceException("保存失败", e);
+}`,
+    q: '空 catch 块的主要危害是什么？',
+    a: '故障被静默，程序带着错误状态继续运行，排查时毫无线索。',
+    analysis: '左边反例的空 catch 把异常吞掉，程序当作什么都没发生继续跑，错误状态一路蔓延，等出问题时已无从排查。右边的正确写法是：捕获具体的 SQLException，记录关键上下文，再包装成 ServiceException 上抛。异常处理的底线是"要么处理掉，要么把信息传出去"，绝不能无声吞掉。'
+  },
+  "易混淆点辨析": {
+    concept: '常见易混点：throw vs throws、final/finally/finalize、Error vs Exception、受检 vs 运行时、catch 与 finally 的执行顺序。',
+    syntax: 'throw 抛异常（方法体内）；throws 声明异常（方法签名上）；final 修饰符；finally 清理块；finalize 已废弃。',
+    attention: '记住"throws 在方法签名上，throw 在方法体内"，其余易混点逐个对比记忆。',
+    code: `void f() throws IOException {   // throws 声明
+    throw new IOException();      // throw 抛出
+}`,
+    q: 'throw 和 throws 的区别是什么？',
+    a: 'throw 是语句，用于抛出异常对象；throws 是方法声明，表示该方法可能抛出的异常类型。',
+    analysis: 'throw 和 throws 只差一个 s，却完全是两回事：throw 出现在方法体里，后面跟一个异常对象，动作是"抛出"；throws 出现在方法签名上，后面跟异常类型，作用是"声明可能抛出"。final 是修饰符、finally 是清理块、finalize 是已废弃的回收回调，也常被混为一谈，需要对照记忆。'
+  },
+  "异常的性能代价": {
+    concept: '构造异常会填充栈轨迹，代价远高于普通分支；不要在高频循环里用异常控制流程。',
+    syntax: '用异常做正常控制流是反模式；"关栈轨迹"是极端优化，通常不推荐。',
+    attention: '异常只在真正"异常"时抛出；正常分支用条件判断。',
+    code: `// 反例：用异常控制流程
+for (int i = 0; ; i++) {
+    try { arr[i] = ...; } catch (ArrayIndexOutOfBoundsException e) { break; }
+}
+// 正确：用长度判断
+for (int i = 0; i < arr.length; i++) { ... }`,
+    q: '为什么不要用异常来控制正常循环流程？',
+    a: '构造异常要填充栈轨迹，代价远高于普通判断，高频场景会严重拖慢性能。',
+    analysis: 'new 一个异常对象时，JVM 要填充整条栈轨迹，这个开销比一次普通的 if 判断大得多。左边反例用 ArrayIndexOutOfBoundsException 来"探测"数组结尾，每次越界都要构造异常、填栈，性能极差；右边直接用 arr.length 判断，零开销。异常只该留给真正的异常情况，正常流程用条件判断。'
+  }
+};
+
+function shell(t,s,r=""){return `<div class="title"><div><h1>${t}</h1><p>${s}</p></div>${r}</div>`}
+function home(){app.innerHTML=`${shell("学习首页","今天是2026年11月22日，继续你的 Java 异常学习之旅")}<section class="welcome"><h2>欢迎回来，李明</h2><p>今天继续学习「异常传播机制」，巩固方法调用链中的异常流转。</p><button class="link" data-page="knowledge">查看今日学习内容 →</button></section><div class="section-head"><h3>知识分类</h3></div><section class="categories">${cats.map((c,i)=>`<button class="category ${i===0?"featured":""}" data-category="${c.name}"><i>${["⚡","try","↑","✦"][i]}</i><strong>${c.name}</strong><small>${c.children.slice(0,4).join("、")}</small><b>进入学习 ›</b></button>`).join("")}</section><section class="bottom"><article class="card section"><div class="section-head"><h3>继续学习</h3></div><div class="continue"><div class="continue-icon">⌁</div><div><strong>异常传播机制</strong><br><small>上次学习于今天</small></div><button class="primary" data-page="knowledge">继续学习</button></div></article><article class="card section"><div class="section-head"><h3>推荐练习</h3><button class="link" data-page="practice">进入题库 →</button></div><div class="recommend">${["补全 try-catch-finally 代码","补全异常传播处理代码","补全自定义异常类代码"].map((v,i)=>`<button data-page="practice"><span class="ri">${String(i+1).padStart(2,"0")}</span><span><strong>${v}</strong><small>${["异常处理机制 · 简单","异常传播 · 中等","自定义异常与设计 · 困难"][i]}</small></span><b>开始 ›</b></button>`).join("")}</div></article></section>`}
+function knowledge(categoryName="异常的概念与体系",topicName=""){const c=cats.find(x=>x.name===categoryName)||cats[0],topic=topicName||c.children[0],kb=knowledgeContent[topic]||knowledgeContent[c.children[0]],ci=cats.findIndex(x=>x.name===c.name),ti=c.children.indexOf(topic),next=ti<c.children.length-1?{cat:c.name,topic:c.children[ti+1]}:ci<cats.length-1?{cat:cats[ci+1].name,topic:cats[ci+1].children[0]}:null;app.innerHTML=`${shell("知识学习","按知识分类系统学习 Java 异常处理","<button class=\"secondary\" data-page=\"practice\">进入题库 ›</button>")}<section class="knowledge-layout"><aside class="knowledge-side"><h3>知识分类</h3>${cats.map(x=>`<button class="cat-toc ${x.name===c.name?"open":""}" data-category="${x.name}">${x.name}</button>${x.name===c.name?`<div>${x.children.map(t=>`<button class="subtopic ${t===topic?"active":""}" data-category="${x.name}" data-topic="${t}">${t}</button>`).join("")}</div>`:""}`).join("")}</aside><article class="knowledge-main"><div class="breadcrumb">知识学习 / ${c.name} / ${topic}</div><h2>${topic}</h2><p class="lead">本节介绍${topic}的核心概念、语法规则与实际应用，并通过例题观察异常处理结果。</p><h3>知识讲解</h3><div class="concepts"><div class="concept"><strong>核心概念</strong><p>${kb.concept}</p></div><div class="concept kb-syntax"><strong>语法规则</strong><p>${kb.syntax}</p></div><div class="concept kb-attention"><strong>应用注意</strong><p>${kb.attention}</p></div></div><h3>代码与例题</h3><pre class="code">${kb.code}</pre><div class="example-merged"><div class="example-q"><strong>例题</strong><p>${kb.q}</p></div><div class="example-a"><strong>答案</strong><p>${kb.a}</p></div><div class="example-analysis"><strong>解析</strong><p>${kb.analysis}</p></div></div><div class="kb-actions"><button class="kb-btn kb-primary" data-page="practice">练习本节题目 ›</button>${next?`<button class="kb-btn kb-next" data-category="${next.cat}" data-topic="${next.topic}">下一节：${next.topic} ›</button>`:""}</div></article></section>`}
+function practice(moduleName="异常的概念与体系",groupName="",leafName=""){const module=moduleByName(moduleName),group=groupName?groupByName(module,groupName):module.groups[0],leaf=leafName||group.leaves[0][1],selectedLeaf=leafByName(module,leaf),selectedId=selectedLeaf&&selectedLeaf[0],visible=selectedId?questions.filter(q=>q.knowledgeId===selectedId):questions.filter(q=>{const ids=group.leaves.map(l=>l[0]);return ids.includes(q.knowledgeId)}),countFor=l=>questions.filter(q=>q.knowledgeId===l[0]).length;app.innerHTML=`${shell("题库","按一级模块、二级分组和叶子知识点精确练习","<button class=\"secondary\" data-page=\"records\">错题本 ›</button>")}<nav class="bank-tabs">${knowledgeModules.map(m=>`<button class="${m.name===module.name?"active":""}" data-bank-module="${m.name}">${m.name}<small>${m.groups.length}组</small></button>`).join("")}</nav><section class="bank-layout"><aside class="bank-side card"><h3>${module.name}</h3>${module.groups.map(g=>`<div class="bank-group"><button class="bank-topic ${g.name===group.name?"active":""}" data-bank-module="${module.name}" data-bank-group="${g.name}"><span>${g.name}</span><small>${g.leaves.length}个知识点</small></button>${g.name===group.name?`<div class="bank-leaves">${g.leaves.map(l=>`<button class="bank-leaf ${l[1]===leaf?"active":""}" data-bank-module="${module.name}" data-bank-group="${g.name}" data-bank-leaf="${l[1]}"><span>${l[1]}</span><small>${countFor(l)}题 · 难度${l[2]}</small></button>`).join("")}</div>`:""}</div>`).join("")}</aside><article class="bank-main card"><div class="bank-head"><div><strong>${group.name}</strong><br><small>${selectedLeaf?selectedLeaf[1]:leaf} · ${visible.length} 道已整理题目</small></div><small>示例 → 简单 → 中等 → 困难</small></div>${visible.length?visible.map((q,i)=>`<button class="question-row" data-question-id="${q.id}"><span>${i+1}</span><span><small>${q.type} · ${q.meta}</small><strong>${q.title}</strong></span><span class="difficulty ${q.difficulty==="困难"?"hard":q.difficulty==="中等"?"medium":"easy"}">${q.difficulty}</span><span>›</span></button>`).join(""):`<div class="question-empty"><strong>该知识点暂无已整理题目</strong><small>题目将按知识库题目归属补充后显示。</small></div>`}</article></section>`}
+function questionDetail(q){app.innerHTML=`${shell("题库练习",q.meta+" · "+q.difficulty,"<button class=\"secondary\" data-page=\"practice\">返回题库</button>")}<section class="practice-layout"><article class="card question-card"><h2>${q.title}</h2><p style="color:#7d8899;font-size:11px">题型：${q.type}。请在下方代码编辑区补全横线部分，然后提交代码。</p><div class="editor"><textarea id="codeAnswer" spellcheck="false">${q.code}</textarea></div><div class="feedback" id="feedback"></div><div class="question-actions"><button class="primary" id="submitCode">提交代码</button></div></article><aside class="card side-panel"><h3>题目解析</h3><p style="color:#7d8899;font-size:11px">${q.explanation}</p><small style="color:#94a1b6">知识点：${q.meta}</small></aside></section>`;document.getElementById("submitCode").onclick=()=>{const text=document.getElementById("codeAnswer").value,ok=q.answers.some(answer=>text.includes(answer)),f=document.getElementById("feedback");f.className="feedback show"+(ok?"":" error");f.innerHTML=ok?`✓ 代码补全正确<br><small>${q.explanation}</small>`:`× 代码还需要调整，请检查横线位置。<br><small>提示：${q.answers.join(" / ")}</small>`;if(!ok)addWrong(q.id);toast(ok?"代码补全正确":"已加入错题本")}}
+function records(){const wrongs=[...wrongIds].map(id=>questionById[id]).filter(Boolean);app.innerHTML=`${shell("学习记录","查看知识分类掌握情况、题库练习与薄弱知识点","<button class=\"secondary\" data-page=\"practice\">错题重练 ›</button>")}<div class="stat-row"><div class="card stat"><small>知识分类完成数</small><strong>3 / 4</strong></div><div class="card stat"><small>题库完成率</small><strong>76%</strong></div><div class="card stat"><small>题库平均正确率</small><strong>82%</strong></div></div><section class="records-layout"><article class="card section"><div class="section-head"><h3>知识分类掌握情况</h3></div>${[["异常处理与异常体系",88],["异常处理机制",82],["异常抛出与传播",68],["自定义异常与设计",54]].map(r=>`<div class="mastery"><span>${r[0]}</span><div style="height:5px;background:#edf0f5;border-radius:99px"><div style="width:${r[1]}%;height:100%;background:#3478f6;border-radius:99px"></div></div><b>${r[1]}%</b></div>`).join("")}</article><article class="card section"><div class="section-head"><h3>最近题库练习</h3></div><p>异常传播机制练习　80%</p><p>异常体系基础练习　75%</p><p>try-catch-finally 练习　91%</p></article></section><section class="card section wrongbook"><div class="section-head"><h3>错题本</h3><small>共 ${wrongs.length} 题</small></div>${wrongs.length?wrongs.map((q,i)=>`<button class="wrong-item" data-question-id="${q.id}"><span class="wrong-num">${i+1}</span><span class="wrong-copy"><strong>${q.title}</strong><small>${q.type} · ${q.meta} · ${q.difficulty}</small></span><b>重新练习 ›</b></button>`).join(""):`<div class="wrong-empty"><strong>暂无错题</strong><small>去题库练习，答错的题会自动收录到这里。</small></div>`}</section>`}
+function profile(){app.innerHTML=`${shell("个人中心","管理个人资料与账户设置")}<section class="profile-layout"><article class="card profile-card"><div class="large">李</div><h2>李明</h2><p>liming@example.com</p></article><article class="card profile-info"><div class="section-head"><h3>基本资料</h3><button class="primary" id="saveProfile">保存修改</button></div><div class="formgrid"><div class="field"><label>昵称</label><input value="李明"></div><div class="field"><label>邮箱</label><input value="liming@example.com"></div><div class="field"><label>学习方向</label><input value="Java 基础与异常处理"></div><div class="field"><label>学习目标</label><input value="掌握 Java 异常体系"></div></div></article></section>`;document.getElementById("saveProfile").onclick=()=>toast("个人资料已保存")}
+function toast(text){const t=document.getElementById("toast");t.textContent=text;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+function navigate(page){document.querySelectorAll(".nav button").forEach(n=>n.classList.toggle("active",n.dataset.page===page));({home,knowledge:()=>knowledge(),practice:()=>practice(),records,profile}[page]||home)();const c={home:"学习首页",knowledge:"知识学习",practice:"题库代码补全题",records:"学习记录",profile:"个人中心"};document.getElementById("context").textContent=c[page]||"Java异常学习";window.scrollTo(0,0)}
+document.addEventListener("click",e=>{const p=e.target.closest("[data-page]");if(p){navigate(p.dataset.page);return}const cat=e.target.closest("[data-category]");if(cat){knowledge(cat.dataset.category,cat.dataset.topic||"");return}const bank=e.target.closest("[data-bank-module]");if(bank){practice(bank.dataset.bankModule,bank.dataset.bankGroup||"",bank.dataset.bankLeaf||"");return}const q=e.target.closest("[data-question-id]");if(q)questionDetail(questionById[q.dataset.questionId])});
+const drawer=document.getElementById("aiDrawer"),wrap=document.getElementById("mainWrap");
+document.getElementById("openAI").onclick=()=>{drawer.classList.add("open");wrap.classList.add("ai-open")};
+document.getElementById("closeAI").onclick=()=>{drawer.classList.remove("open");wrap.classList.remove("ai-open")};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){drawer.classList.remove("open");wrap.classList.remove("ai-open")}});
+function sendAI(){const i=document.getElementById("aiInput"),text=i.value.trim();if(!text)return;const m=document.getElementById("messages");m.insertAdjacentHTML("beforeend",`<div class="drawer-message user">${text}</div>`);i.value="";setTimeout(()=>{m.insertAdjacentHTML("beforeend","<div class=\"drawer-message ai\"><strong>分析建议</strong><br>异常对象沿调用栈向上传递，直到匹配的 catch；finally 中的代码通常仍会执行。</div>");m.scrollTop=m.scrollHeight},700)}
+document.getElementById("sendAI").onclick=sendAI;
+document.getElementById("aiInput").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendAI()}};
+const themeToggle=document.getElementById("themeToggle");
+function applyTheme(t){document.documentElement.dataset.theme=t;if(themeToggle)themeToggle.textContent=t==="dark"?"\u2600":"\u263e";try{localStorage.setItem("zhixue-theme",t)}catch(e){}}
+applyTheme(document.documentElement.dataset.theme==="dark"?"dark":"light");
+if(themeToggle)themeToggle.onclick=()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+home();
+</script>
+</body>
+</html>

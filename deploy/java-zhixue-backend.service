@@ -1,0 +1,30 @@
+# java智学 后端 systemd 服务
+#
+# 安装：sudo cp deploy/java-zhixue-backend.service /etc/systemd/system/
+# 启动：sudo systemctl enable --now java-zhixue-backend
+# 查看：sudo systemctl status java-zhixue-backend
+# 日志：tail -f /opt/java-zhixue/backend/logs/app.log
+#       或 journalctl -u java-zhixue-backend -f
+
+[Unit]
+Description=java智学 后端服务 (Spring Boot)
+After=network.target mysql.service
+Wants=mysql.service
+
+[Service]
+Type=simple
+# 演示可用 root；生产建议改为专用低权限用户并在 /opt/java-zhixue 上授权
+User=root
+WorkingDirectory=/opt/java-zhixue/backend
+# 环境变量由 deploy.sh 生成，写入 /opt/java-zhixue/backend/env
+EnvironmentFile=/opt/java-zhixue/backend/env
+ExecStart=/usr/bin/java -Xms256m -Xmx512m -jar /opt/java-zhixue/backend/java-zhixue.jar
+# 允许优雅停机（SIGTERM 后 JVM 退出码 143 视为正常）
+SuccessExitStatus=143
+Restart=always
+RestartSec=5
+StandardOutput=append:/opt/java-zhixue/backend/logs/app.log
+StandardError=append:/opt/java-zhixue/backend/logs/app.log
+
+[Install]
+WantedBy=multi-user.target
