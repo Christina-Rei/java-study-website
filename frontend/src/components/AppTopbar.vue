@@ -18,7 +18,7 @@ function goProfile() {
       <kbd>Ctrl K</kbd>
     </button>
     <div class="top-actions">
-      <button class="ai-toolbar-button" @click="emit('open-ai')">
+      <button v-if="$route.name!=='assistant'" class="ai-toolbar-button"  @click="emit('open-ai')">
         <span class="spark">✦</span><b>AI助手</b>
       </button>
       <button

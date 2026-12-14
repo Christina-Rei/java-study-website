@@ -6,6 +6,7 @@ const routes = [
   { path: '/knowledge', name: 'knowledge', component: () => import('../views/KnowledgeView.vue') },
   { path: '/practice', name: 'practice', component: () => import('../views/PracticeView.vue') },
   { path: '/question/:qid', name: 'question', component: () => import('../views/QuestionDetailView.vue'), props: true },
+  { path: '/assistant', name: 'assistant', component: () => import('../views/AssistantView.vue') },
   { path: '/records', name: 'records', component: () => import('../views/RecordsView.vue'), meta: { requiresAuth: true } },
   { path: '/profile', name: 'profile', component: () => import('../views/ProfileView.vue'), meta: { requiresAuth: true } },
   { path: '/login', name: 'login', component: () => import('../views/LoginView.vue') },

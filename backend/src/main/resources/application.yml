@@ -2,6 +2,10 @@ server:
   port: 8080
 
 spring:
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
   application:
     name: java-zhixue
   datasource:
@@ -25,7 +29,7 @@ mybatis-plus:
     # 数据库下划线列名 -> 实体驼峰属性自动映射
     map-underscore-to-camel-case: true
     # 开发期打印 SQL，便于联调（生产可关闭）
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
   global-config:
     banner: false
     db-config:
@@ -33,6 +37,23 @@ mybatis-plus:
 
 # 数据库初始化器配置
 zhixue:
+  ai:
+    api-key: ${DEEPSEEK_API_KEY:}
+    model: ${DEEPSEEK_MODEL:deepseek-flash}
+    base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com}
+    daily-limit: ${AI_DAILY_LIMIT:20}
+    site-per-minute: ${AI_SITE_PER_MINUTE:15}
+    per-minute: ${AI_PER_MINUTE:5}
+    daily-budget: ${AI_DAILY_BUDGET:5}
+    monthly-budget: ${AI_MONTHLY_BUDGET:50}
+    web-enabled: ${AI_WEB_ENABLED:true}
+    max-output: ${AI_MAX_OUTPUT:4096}
+    web-reserve-tokens: ${AI_WEB_RESERVE_TOKENS:64000}
+    # 每百万 tokens 人民币，默认使用 Flash 高峰价
+    hit-price: ${AI_HIT_PRICE:0.04}
+    miss-price: ${AI_MISS_PRICE:2}
+    output-price: ${AI_OUTPUT_PRICE:8}
+    top-k: 4
   db:
     # 是否在启动时自动初始化数据库（幂等：空库才执行）
     init-enabled: true
@@ -45,9 +66,9 @@ zhixue:
   kb:
     version: 0.1.0
     # 知识库导入接口（POST /api/kb/import）开关；生产可关
-    import-enabled: true
+    import-enabled: ${KB_IMPORT_ENABLED:true}
     # 导入令牌：非空则需请求头 X-Admin-Token 匹配
-    import-token: ""
+    import-token: ${KB_IMPORT_TOKEN:}
 
 logging:
   level:

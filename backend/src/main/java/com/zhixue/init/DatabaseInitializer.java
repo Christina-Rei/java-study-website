@@ -65,6 +65,7 @@ public class DatabaseInitializer implements ApplicationRunner {
             log.info("[数据库初始化] 知识库为空，执行 {} 导入种子数据...", seedPath);
             runScript(new ClassPathResource(seedPath));
         }
+        runScript(new ClassPathResource("db/assistant.sql"));
         log.info("[数据库初始化] 完成。");
     }
 
@@ -117,6 +118,14 @@ public class DatabaseInitializer implements ApplicationRunner {
 
         try (Connection conn = dataSource.getConnection(); Statement st = conn.createStatement()) {
             for (String sql : statements) {
+                // JDBC 已选择目标数据库，避免切回脚本默认库。
+                if (sql.startsWith("CREATE DATABASE ") || sql.startsWith("USE ")) continue;
+                if (sql.startsWith("ALTER TABLE ai_") && sql.contains("ADD COLUMN")) {
+                    String[] words = sql.split("\\s+");
+                    try (var rs = conn.getMetaData().getColumns(conn.getCatalog(), null, words[2], words[5])) {
+                        if (rs.next()) continue;
+                    }
+                }
                 st.execute(sql);
             }
         }

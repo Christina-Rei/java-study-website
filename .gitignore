@@ -31,3 +31,10 @@ Thumbs.db
 _extract_docs.txt
 /需求分析文档备份.docx
 /Java课程大作业要求.docx
+
+/.qa/
+*.dpapi
+/deploy/env
+.env
+.env.local
+__pycache__/

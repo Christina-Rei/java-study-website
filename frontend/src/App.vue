@@ -15,6 +15,7 @@ const route = useRoute()
 const isLogin = computed(() => route.name === 'login')
 
 function openAi() {
+  if (route.name === 'assistant') return
   aiVisible.value = true
 }
 function openSearch() {
@@ -26,6 +27,7 @@ watch(
   () => [route.name, route.params.qid, route.query.leaf, route.query.module, route.query.group],
   () => {
     const name = route.name
+    if (name === "assistant") aiVisible.value=false
     let title = 'Java 异常学习'
     let leafId = null
     let questionId = null
@@ -63,7 +65,7 @@ watch(
     <AppSidebar />
     <div class="main-wrap">
       <AppTopbar @open-ai="openAi" @open-search="openSearch" />
-      <main class="app-content">
+      <main class="app-content" :class="{ 'assistant-page': route.name === 'assistant' }">
         <router-view />
       </main>
     </div>

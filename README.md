@@ -2,13 +2,23 @@
 
 面向「Java 异常处理」专题的智能学习平台，提供知识库学习、题库练习、错题本、学习记录与 AI 检索式问答。前后端分离，并已完整对接。
 
+## 快速启动
+
+Windows 安装 JDK 17、Maven、Node.js 和 MySQL 8，启动数据库后双击 **启动项目.cmd**，按提示输入 DeepSeek 密钥。更换密钥可双击 **配置密钥.cmd**。首次留空可使用站内资料。默认本机数据库 root/root，可通过 DB_USERNAME 与 DB_PASSWORD 调整。浏览器自动打开后登录，进入学习助手即可选择联网并查看用量。
+
+[联网搜索、限额与费用管理](docs/智能体设计与测试/联网搜索与费用管理.md) 包含启动、部署、默认预算、轮换密钥和并发验证结果。公开部署前请先阅读。
+
+## 学习助手更新
+
+[第19组部署与测试说明](docs/智能体设计与测试/DeepSeek接入与部署说明.md) 和 [智能体接口](docs/智能体设计与测试/智能体接口设计.md) 说明当前实现，以此为准。测试前备份数据库。首次启动自动执行 db/assistant.sql 增量迁移。未配置 DEEPSEEK_API_KEY 时使用本地知识资料。页面位于 /#/assistant 。
+
 ## 功能特性
 
 - **知识库**：三级知识树（4 模块 / 16 分组 / 36 叶子知识点，共 56 节点），含讲解、代码示例与常见错误
 - **题库**：单选 / 多选 / 判断 / 填空 / 代码阅读五种题型，自动判题
 - **学习记录**：掌握度、练习统计、历史记录
 - **错题本**：判题后由触发器自动收录，支持手动增删
-- **AI 助手**：检索式问答（先查知识库再回答、附来源引用、超纲拒答）
+- **学习助手**：DeepSeek 流式问答、知识库检索、习题辅导、日志诊断、学习建议、文件解析和历史会话管理
 - **账号体系**：注册 / 登录 / JWT 鉴权 / 个人中心
 
 ## 技术栈
@@ -87,10 +97,10 @@ npm run dev                  # http://localhost:5173，/api 已代理到 8080
 ```bash
 # JDK 17 + Maven + Nginx + MySQL
 sudo apt update
-sudo apt install -y openjdk-17-jdk maven nginx mysql-server
+sudo apt install -y openjdk-17-jdk maven nginx mysql-server python3 curl util-linux
 
-# Node 18（Vite 5 要求 Node ≥ 18；Ubuntu 自带版本偏旧，用 NodeSource 安装）
-curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+# Node 22
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 sudo apt install -y nodejs
 ```
 
@@ -99,8 +109,8 @@ sudo apt install -y nodejs
 ### 2. 获取代码
 
 ```bash
-git clone https://github.com/Christina-Rei/java-study-website.git
-cd java-study-website
+# 上传本次完整源码并进入含 deploy、frontend、backend 的目录
+cd /path/to/project
 ```
 
 ### 3. 配置 MySQL
@@ -125,7 +135,7 @@ EXIT;
 sudo bash deploy/deploy.sh
 ```
 
-脚本会：构建后端 jar → 构建前端 → 写入后端环境变量（`/opt/java-zhixue/backend/env`）→ 安装 Nginx 配置 → 安装并启动 systemd 服务。执行时按提示输入 MySQL 密码即可（JWT 密钥自动随机生成）。
+首次按提示输入 MySQL 密码和可选的 DeepSeek 密钥，JWT 自动生成。重部署保留 /opt/java-zhixue/backend/env 和已有 Nginx 站点。更换密钥使用 `sudo bash deploy/deploy.sh --rotate-key`，禁用使用 `sudo bash deploy/deploy.sh --disable-ai`。部署后确认 Nginx 默认站点、域名和 HTTPS 配置。
 
 ### 5. 手动部署（不使用脚本时）
 
@@ -140,7 +150,8 @@ cd frontend && npm ci && npm run build && cd ..
 sudo cp -r frontend/dist/. /opt/java-zhixue/frontend/
 
 # 环境变量
-printf 'DB_USERNAME=zhixue\nDB_PASSWORD=你的强密码\nJWT_SECRET=随机字符串\n' | sudo tee /opt/java-zhixue/backend/env >/dev/null
+sudo python3 deploy/configure_env.py
+id java-zhixue || sudo useradd --system --no-create-home --shell /usr/sbin/nologin java-zhixue
 
 # Nginx + systemd
 sudo cp deploy/nginx.conf /etc/nginx/conf.d/java-zhixue.conf
@@ -184,14 +195,14 @@ curl http://127.0.0.1:8080/api/home
 
 ## 接口概览
 
-后端共 27 个业务接口，统一返回 `{code, message, data}`，详见 [backend/README.md](backend/README.md)。模块：认证 / 用户 / 知识库 / 题库 / 学习记录 / AI 问答。
+原有普通业务接口统一返回 `{code, message, data}`，详见 [backend/README.md](backend/README.md)。模块：认证 / 用户 / 知识库 / 题库 / 学习记录 / AI 问答。
 
 ## 知识库导入接口（预留）
 
 知识库同学交付「完整版」数据（80+ 知识点、更多片段/题目）后，可直接调用导入接口，无需改 `seed.sql` 重新初始化。
 
 - **接口**：`POST /api/kb/import`
-- **开关**：`application.yml` 中 `zhixue.kb.import-enabled`（默认开）；若设了 `zhixue.kb.import-token`，需带请求头 `X-Admin-Token`
+- **开关**：`application.yml` 中 `zhixue.kb.import-enabled`（默认开，公网部署前设置 KB_IMPORT_ENABLED=false）；若设了 `zhixue.kb.import-token`，需带请求头 `X-Admin-Token`
 - **请求体**：字段对齐知识库种子包 v0.1（snake_case），三类数据均可选、可任意组合：
 
 ```json

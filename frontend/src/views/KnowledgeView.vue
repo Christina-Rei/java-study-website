@@ -67,6 +67,7 @@ function goPractice() {
   <div>
     <div class="page-head">
       <div><h1>知识学习</h1></div>
+      <el-button @click="router.push({name:'assistant',query:{leaf:currentLeaf?.id}})">询问助手</el-button>
       <el-button @click="goPractice">进入本节题库 ›</el-button>
     </div>
 

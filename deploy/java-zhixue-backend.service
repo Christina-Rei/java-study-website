@@ -13,8 +13,9 @@ Wants=mysql.service
 
 [Service]
 Type=simple
-# 演示可用 root；生产建议改为专用低权限用户并在 /opt/java-zhixue 上授权
-User=root
+User=java-zhixue
+NoNewPrivileges=true
+PrivateTmp=true
 WorkingDirectory=/opt/java-zhixue/backend
 # 环境变量由 deploy.sh 生成，写入 /opt/java-zhixue/backend/env
 EnvironmentFile=/opt/java-zhixue/backend/env

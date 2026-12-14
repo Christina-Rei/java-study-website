@@ -34,5 +34,8 @@ public class AiMessage {
     @TableField(typeHandler = JacksonTypeHandler.class)
     private List<Map<String, Object>> refs;
 
+    @TableField(typeHandler = JacksonTypeHandler.class)
+    private Map<String,Object> metadata;
+
     private LocalDateTime createdAt;
 }

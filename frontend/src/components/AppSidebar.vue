@@ -9,6 +9,7 @@ const navs = [
   { name: 'home', label: '学习首页', icon: '⌂' },
   { name: 'knowledge', label: '知识学习', icon: '▦' },
   { name: 'practice', label: '题库', icon: '✓' },
+  { name: 'assistant', label: '学习助手', icon: '✦' },
   { name: 'records', label: '学习记录', icon: '◷' },
   { name: 'profile', label: '个人中心', icon: '◎' }
 ]
@@ -30,14 +31,14 @@ function go(name) {
     </div>
     <nav class="nav-group">
       <div class="nav-group-label">学习</div>
-      <button v-for="n in navs.slice(0, 3)" :key="n.name" class="nav-item" :class="{ active: active === n.name }" @click="go(n.name)">
+      <button v-for="n in navs.slice(0, 4)" :key="n.name" class="nav-item" :class="{ active: active === n.name }" @click="go(n.name)">
         <span class="nav-icon">{{ n.icon }}</span><span>{{ n.label }}</span>
       </button>
     </nav>
     <div class="nav-divider"></div>
     <nav class="nav-group">
       <div class="nav-group-label">我的</div>
-      <button v-for="n in navs.slice(3)" :key="n.name" class="nav-item" :class="{ active: active === n.name }" @click="go(n.name)">
+      <button v-for="n in navs.slice(4)" :key="n.name" class="nav-item" :class="{ active: active === n.name }" @click="go(n.name)">
         <span class="nav-icon">{{ n.icon }}</span><span>{{ n.label }}</span>
       </button>
     </nav>

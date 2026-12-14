@@ -137,6 +137,7 @@ function goNext() {
         <p class="sub">{{ q.questionId }} · {{ QTYPE[q.type] }} · {{ (q.kpIds || []).map(id => kb.leafById[id] ? kb.leafById[id].groupTitle : id).join(' / ') }}</p>
       </div>
       <div style="display: flex; gap: 8px">
+        <el-button @click="router.push({name:'assistant',query:{qid, hint: submitted ? '0' : '1'}})">{{submitted?'让 AI 讲解':'获取提示'}}</el-button>
         <el-button @click="router.push({ name: 'practice' })">返回题库</el-button>
         <el-button type="primary" :disabled="!nextQuestion" @click="goNext">下一题</el-button>
       </div>
