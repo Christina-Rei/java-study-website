@@ -1,0 +1,1416 @@
+[
+  {
+    "question_id": "EX-Q-0001",
+    "kp_ids": [
+      "EX-01-03-01"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "stem": "下列哪一个异常属于受检异常（checked exception）？",
+    "options": [
+      {
+        "key": "A",
+        "text": "NullPointerException"
+      },
+      {
+        "key": "B",
+        "text": "IOException"
+      },
+      {
+        "key": "C",
+        "text": "IllegalArgumentException"
+      },
+      {
+        "key": "D",
+        "text": "ArithmeticException"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "受检异常指 Exception 中除 RuntimeException 及其子类以外的部分。IOException 直接继承 Exception，属于受检异常，必须捕获或声明；NullPointerException、IllegalArgumentException、ArithmeticException 都继承 RuntimeException，属于非受检异常，编译器不强制处理。",
+    "common_wrong": {
+      "A": "把「很常见的异常」误当成受检异常，实际上 NPE 是运行时异常。",
+      "C": "IllegalArgumentException 名字像受检异常，但它继承 RuntimeException。"
+    },
+    "source_chunk_ids": [
+      "EX-CH-0002"
+    ],
+    "score": 2,
+    "tags": [
+      "受检异常",
+      "异常分类"
+    ]
+  },
+  {
+    "question_id": "EX-Q-0002",
+    "kp_ids": [
+      "EX-02-02-02"
+    ],
+    "type": "code-reading",
+    "difficulty": 2,
+    "stem": "下面代码的输出是什么？",
+    "code": "public class FinallyReturn {\n    static int f() {\n        try {\n            return 1;\n        } finally {\n            return 2;\n        }\n    }\n\n    public static void main(String[] args) {\n        System.out.println(f());\n    }\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "1"
+      },
+      {
+        "key": "B",
+        "text": "2"
+      },
+      {
+        "key": "C",
+        "text": "先输出 1 再输出 2"
+      },
+      {
+        "key": "D",
+        "text": "编译错误"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "try 中的 return 1 会先确定返回值，然后进入 finally 执行；finally 中的 return 2 覆盖了这个返回值，所以 f() 返回 2。如果 finally 中只是打印而不 return，则输出 1。",
+    "common_wrong": {
+      "A": "忽略了 finally 中的 return 会覆盖 try 的返回值。",
+      "C": "误以为两次 return 都会输出，但 return 只是返回值，不会打印。"
+    },
+    "source_chunk_ids": [
+      "EX-CH-0004"
+    ],
+    "score": 2,
+    "tags": [
+      "finally",
+      "return"
+    ]
+  },
+  {
+    "question_id": "EX-Q-0003",
+    "kp_ids": [
+      "EX-01-03-01"
+    ],
+    "type": "judge",
+    "difficulty": 1,
+    "stem": "非受检异常即使既不捕获也不声明，程序仍然可以通过编译。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "编译期检查只针对受检异常。非受检异常（Error、RuntimeException 及其子类）不需要捕获或声明，编译器不会报错，但运行时可能抛出并导致线程终止。",
+    "source_chunk_ids": [
+      "EX-CH-0002"
+    ],
+    "score": 2,
+    "tags": [
+      "非受检异常",
+      "编译期检查"
+    ]
+  },
+  {
+    "question_id": "EX-Q-0004",
+    "kp_ids": [
+      "EX-03-03-01"
+    ],
+    "type": "code-reading",
+    "difficulty": 2,
+    "stem": "下面代码的输出顺序是什么？",
+    "code": "public class Demo {\n    static void a() { b(); }\n    static void b() { throw new IllegalStateException(\"boom\"); }\n\n    public static void main(String[] args) {\n        try {\n            a();\n        } catch (IllegalStateException e) {\n            System.out.println(\"caught: \" + e.getMessage());\n        } finally {\n            System.out.println(\"done\");\n        }\n        System.out.println(\"after\");\n    }\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "caught: boom / done / after"
+      },
+      {
+        "key": "B",
+        "text": "caught: boom / after / done"
+      },
+      {
+        "key": "C",
+        "text": "done / caught: boom / after"
+      },
+      {
+        "key": "D",
+        "text": "程序直接终止，什么也不输出"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "b() 抛出的异常沿调用栈传到 a()，a() 没有 catch，继续传到 main 的 try-catch 被捕获，所以先输出 caught: boom；随后执行 finally 输出 done；最后执行 try-catch-finally 之后的语句输出 after。整个过程体现了异常沿调用栈向上传播、并在每一层出栈时执行 finally 的顺序。",
+    "source_chunk_ids": [
+      "EX-CH-0006"
+    ],
+    "score": 2,
+    "tags": [
+      "异常传播",
+      "finally",
+      "执行顺序"
+    ]
+  },
+  {
+    "question_id": "EX-Q-0005",
+    "kp_ids": [
+      "EX-01-03-01"
+    ],
+    "type": "fill",
+    "difficulty": 1,
+    "stem": "受检异常必须被 ______（填一个关键字或动作），或者在方法签名上用 throws 声明，否则无法通过编译。",
+    "answer": [
+      "捕获",
+      "catch",
+      "try-catch"
+    ],
+    "explanation": "受检异常的处理只有两条路：在当前方法内用 try-catch 捕获，或者用 throws 声明把责任交给调用者。两者都没有时，编译器报 unreported exception。",
+    "source_chunk_ids": [
+      "EX-CH-0002"
+    ],
+    "score": 2,
+    "tags": [
+      "受检异常",
+      "try-catch",
+      "throws"
+    ]
+  },
+  {
+    "question_id": "EX-Q-0006",
+    "kp_ids": [
+      "EX-02-03-02"
+    ],
+    "type": "multiple",
+    "difficulty": 3,
+    "stem": "关于 try-with-resources，下列说法正确的有？",
+    "options": [
+      {
+        "key": "A",
+        "text": "资源类必须实现 AutoCloseable 接口"
+      },
+      {
+        "key": "B",
+        "text": "多个资源按声明顺序依次关闭"
+      },
+      {
+        "key": "C",
+        "text": "try 块与 close() 同时抛异常时，close() 的异常被抑制"
+      },
+      {
+        "key": "D",
+        "text": "可以通过 getSuppressed() 获取被抑制的异常"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "explanation": "try-with-resources 要求资源实现 AutoCloseable（Closeable 是其子接口）。多个资源按声明顺序的逆序关闭，所以 B 错。try 块抛出异常后 close() 也抛出异常时，主异常继续传播，close() 的异常被标记为 suppressed，可通过 Throwable.getSuppressed() 读取，因此 C、D 正确。",
+    "common_wrong": {
+      "B": "记成了「按声明顺序关闭」，实际是逆序。",
+      "C": "误以为 close 的异常会覆盖主异常，那是手写 finally 时才会出现的问题。"
+    },
+    "source_chunk_ids": [
+      "EX-CH-0005"
+    ],
+    "score": 3,
+    "tags": [
+      "try-with-resources",
+      "suppressed",
+      "关闭顺序"
+    ]
+  },
+  {
+    "question_id": "EX-Q-0007",
+    "kp_ids": [
+      "EX-02-01-02"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "stem": "下面代码的运行结果是？",
+    "code": "public class CatchOrder {\n    public static void main(String[] args) {\n        try {\n            throw new java.io.IOException(\"io\");\n        } catch (Exception e) {\n            System.out.println(\"A\");\n        } catch (java.io.IOException e) {\n            System.out.println(\"B\");\n        }\n    }\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "输出 A"
+      },
+      {
+        "key": "B",
+        "text": "输出 B"
+      },
+      {
+        "key": "C",
+        "text": "编译错误"
+      },
+      {
+        "key": "D",
+        "text": "运行时抛出 IOException"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "catch 从上到下匹配，Exception 是 IOException 的父类，写在前面会让后面的 catch (IOException) 永远不可达，编译器直接报错 exception IOException has already been caught，程序根本无法编译。正确写法是把子类 IOException 放在父类 Exception 之前。",
+    "common_wrong": {
+      "A": "只看到「Exception 能接住所有异常」就选了 A，忽略了编译期就会报错。"
+    },
+    "source_chunk_ids": [
+      "EX-CH-0003"
+    ],
+    "score": 2,
+    "tags": [
+      "catch",
+      "匹配顺序",
+      "编译错误"
+    ]
+  },
+  {
+    "question_id": "EX-Q-0008",
+    "kp_ids": [
+      "EX-03-02-02"
+    ],
+    "type": "judge",
+    "difficulty": 3,
+    "stem": "子类重写父类方法时，可以把父类方法声明的受检异常替换成更宽泛的受检异常。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "重写方法的受检异常声明不能比父类更宽：可以不抛、可以抛更窄的子类异常，但不能新增父类没有声明的受检异常。例如父类 throws IOException，子类改抛 Exception 会编译失败。这样规定是为了保证里氏替换——用父类引用调用时，调用方按父类的异常契约准备就足够了。",
+    "source_chunk_ids": [
+      "EX-CH-0009"
+    ],
+    "score": 3,
+    "tags": [
+      "重写",
+      "受检异常",
+      "throws"
+    ]
+  },
+  {
+    "question_id": "EX-Q-0009",
+    "kp_ids": [
+      "EX-01-01-01"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "stem": "关于异常与传统错误码的区别，下列说法错误的是：",
+    "options": [
+      {
+        "key": "A",
+        "text": "错误码需要调用方主动检查，异常不处理就会中断正常流程"
+      },
+      {
+        "key": "B",
+        "text": "异常对象可以携带类型信息和栈轨迹"
+      },
+      {
+        "key": "C",
+        "text": "异常可以穿过多个方法，中间层不需要写返回码转接"
+      },
+      {
+        "key": "D",
+        "text": "抛出异常的执行开销与普通条件分支基本相同"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "A、B、C 都是异常相对错误码的优势。D 错：异常需要创建对象并填充栈轨迹，开销远高于一次条件判断，通常相差多个数量级，这也是不鼓励用异常做流程控制的原因。",
+    "common_wrong": {
+      "D": "把「异常也是对象」误当成「异常很便宜」。"
+    },
+    "source_chunk_ids": [
+      "EX-CH-0010",
+      "EX-CH-0011"
+    ],
+    "score": 2,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0010",
+    "kp_ids": [
+      "EX-01-01-02"
+    ],
+    "type": "multiple",
+    "difficulty": 2,
+    "stem": "按异常的来源分类，下列属于「外部环境问题」的有：",
+    "options": [
+      {
+        "key": "A",
+        "text": "IOException"
+      },
+      {
+        "key": "B",
+        "text": "SQLException"
+      },
+      {
+        "key": "C",
+        "text": "NullPointerException"
+      },
+      {
+        "key": "D",
+        "text": "FileNotFoundException"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "explanation": "外部环境问题指磁盘、网络、数据库等资源不可用，属于受检异常，必须显式处理：IOException、SQLException、FileNotFoundException（IOException 的子类）都属于这一类。NullPointerException 是程序缺陷导致的运行时异常，应在编码阶段消灭。",
+    "common_wrong": {
+      "C": "把「很常见的异常」当成「外部环境问题」，NPE 属于程序缺陷。"
+    },
+    "source_chunk_ids": [
+      "EX-CH-0012"
+    ],
+    "score": 3,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0011",
+    "kp_ids": [
+      "EX-01-02-01"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "stem": "下列哪一个不是 Throwable 的直接子类？",
+    "options": [
+      {
+        "key": "A",
+        "text": "Error"
+      },
+      {
+        "key": "B",
+        "text": "Exception"
+      },
+      {
+        "key": "C",
+        "text": "RuntimeException"
+      },
+      {
+        "key": "D",
+        "text": "以上都不是直接子类"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "Throwable 的直接子类只有两个：Error 和 Exception。RuntimeException 继承的是 Exception，属于第三层。这也是判断受检异常的基础：受检异常 = Exception 中排除 RuntimeException 及其子类。",
+    "source_chunk_ids": [
+      "EX-CH-0001"
+    ],
+    "score": 2,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0012",
+    "kp_ids": [
+      "EX-01-02-02"
+    ],
+    "type": "judge",
+    "difficulty": 2,
+    "stem": "业务代码中捕获 Error 并尝试继续执行，是推荐做法。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "Error 表示 JVM 已经无法维持正常运行的严重问题（内存耗尽、栈溢出、类链接失败），捕获后状态可能已经损坏，继续执行只会掩盖崩溃。框架最外层可以捕获 Throwable 记日志，但记录完必须重新抛出或终止线程。",
+    "source_chunk_ids": [
+      "EX-CH-0015"
+    ],
+    "score": 2,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0013",
+    "kp_ids": [
+      "EX-01-03-02"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "stem": "下列场景中，最适合使用受检异常（继承 Exception）的是：",
+    "options": [
+      {
+        "key": "A",
+        "text": "方法参数为负数"
+      },
+      {
+        "key": "B",
+        "text": "余额不足，需要引导用户充值"
+      },
+      {
+        "key": "C",
+        "text": "数组下标越界"
+      },
+      {
+        "key": "D",
+        "text": "配置项缺失导致服务无法启动"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "选择标准是「调用方能否据此做出不同处理」。余额不足时调用方需要引导充值，属于可恢复的业务分支，适合受检异常（或带错误码的运行时异常）。参数非法、下标越界是编程错误；配置缺失无法恢复，通常直接让启动失败。",
+    "source_chunk_ids": [
+      "EX-CH-0018",
+      "EX-CH-0019"
+    ],
+    "score": 2,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0014",
+    "kp_ids": [
+      "EX-01-04-01"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "stem": "需要以程序方式获取栈轨迹（例如判断异常来自哪个包），应该调用：",
+    "options": [
+      {
+        "key": "A",
+        "text": "printStackTrace()"
+      },
+      {
+        "key": "B",
+        "text": "getMessage()"
+      },
+      {
+        "key": "C",
+        "text": "getStackTrace()"
+      },
+      {
+        "key": "D",
+        "text": "toString()"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "getStackTrace() 返回 StackTraceElement 数组，可以逐个取类名、方法名、行号；printStackTrace() 只往标准错误流打印且返回 void；getMessage() 只有一句消息；toString() 返回「类名: 消息」。",
+    "source_chunk_ids": [
+      "EX-CH-0021"
+    ],
+    "score": 2,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0015",
+    "kp_ids": [
+      "EX-01-04-02"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "stem": "关于异常的 cause（原因链），下列说法正确的是：",
+    "options": [
+      {
+        "key": "A",
+        "text": "一个异常对象只能有一个 cause"
+      },
+      {
+        "key": "B",
+        "text": "initCause 可以反复调用，随时替换 cause"
+      },
+      {
+        "key": "C",
+        "text": "getCause 返回的是被抑制的异常数组"
+      },
+      {
+        "key": "D",
+        "text": "只有包装类异常才会有 cause"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "每个异常只有一条 cause 链（可以为 null，也可以是一条链）。initCause 每个对象只能调用一次，且必须尚未设置过；被抑制的异常用 getSuppressed 获取，与 cause 是两回事；任何异常都可以有 cause，不限于包装类。",
+    "common_wrong": {
+      "B": "混淆了 initCause 与 setStackTrace，前者只能设置一次。"
+    },
+    "source_chunk_ids": [
+      "EX-CH-0022",
+      "EX-CH-0023"
+    ],
+    "score": 3,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0016",
+    "kp_ids": [
+      "EX-01-05-01"
+    ],
+    "type": "code-reading",
+    "difficulty": 2,
+    "stem": "下面代码的运行结果是？",
+    "code": "public class Unbox {\n    public static void main(String[] args) {\n        Integer i = null;\n        int j = i;\n        System.out.println(j);\n    }\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "编译错误"
+      },
+      {
+        "key": "B",
+        "text": "运行时抛 NullPointerException"
+      },
+      {
+        "key": "C",
+        "text": "运行时抛 ClassCastException"
+      },
+      {
+        "key": "D",
+        "text": "正常输出 0"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "Integer 变量为 null 时赋给 int 会触发自动拆箱，拆箱调用 intValue()，于是抛 NullPointerException。这是「空指针」最隐蔽的触发点之一，栈轨迹里会指向拆箱那一行。",
+    "common_wrong": {
+      "A": "以为类型不匹配会编译报错，实际上包装类到基本类型允许自动拆箱，错误在运行时。"
+    },
+    "source_chunk_ids": [
+      "EX-CH-0024"
+    ],
+    "score": 2,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0017",
+    "kp_ids": [
+      "EX-01-05-02"
+    ],
+    "type": "multiple",
+    "difficulty": 2,
+    "stem": "下列属于受检异常的有：",
+    "options": [
+      {
+        "key": "A",
+        "text": "InterruptedException"
+      },
+      {
+        "key": "B",
+        "text": "SQLException"
+      },
+      {
+        "key": "C",
+        "text": "IllegalStateException"
+      },
+      {
+        "key": "D",
+        "text": "ClassNotFoundException"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "explanation": "受检异常不继承 RuntimeException：InterruptedException、SQLException、ClassNotFoundException 都直接或间接继承 Exception。IllegalStateException 继承 RuntimeException，属于非受检异常。",
+    "source_chunk_ids": [
+      "EX-CH-0025"
+    ],
+    "score": 3,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0018",
+    "kp_ids": [
+      "EX-02-01-01"
+    ],
+    "type": "code-reading",
+    "difficulty": 1,
+    "stem": "下面代码的输出是？",
+    "code": "public class Skip {\n    public static void main(String[] args) {\n        try {\n            System.out.println(\"A\");\n            int x = 1 / 0;\n            System.out.println(\"B\");\n        } catch (ArithmeticException e) {\n            System.out.println(\"C\");\n        }\n        System.out.println(\"D\");\n    }\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "A / C / D"
+      },
+      {
+        "key": "B",
+        "text": "A / B / C / D"
+      },
+      {
+        "key": "C",
+        "text": "A / B / D"
+      },
+      {
+        "key": "D",
+        "text": "编译错误"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "执行到 1 / 0 时抛出 ArithmeticException，try 块中它之后的 B 不再执行，控制流跳到匹配的 catch 输出 C，然后执行 try-catch 之后的 D。B 永远不会打印。",
+    "source_chunk_ids": [
+      "EX-CH-0027"
+    ],
+    "score": 2,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0019",
+    "kp_ids": [
+      "EX-02-01-03"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "stem": "多重捕获（multi-catch）的正确写法是：",
+    "options": [
+      {
+        "key": "A",
+        "text": "catch (IOException, SQLException e)"
+      },
+      {
+        "key": "B",
+        "text": "catch (IOException | SQLException e)"
+      },
+      {
+        "key": "C",
+        "text": "catch (IOException || SQLException e)"
+      },
+      {
+        "key": "D",
+        "text": "catch (IOException and SQLException e)"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "multi-catch 用单个竖线分隔类型，参数隐式为 final。逗号写法是方法参数列表的语法，双竖线是逻辑或，都不是异常语法的组成部分。",
+    "source_chunk_ids": [
+      "EX-CH-0030"
+    ],
+    "score": 2,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0020",
+    "kp_ids": [
+      "EX-02-02-01"
+    ],
+    "type": "judge",
+    "difficulty": 3,
+    "stem": "调用 System.exit(0) 之后，finally 块仍然会执行。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "System.exit 会直接终止当前 JVM，finally 不会执行。除此之外，Runtime.halt、进程被强杀、JVM 崩溃等情况下 finally 也不执行。这也是「finally 一定执行」这句话唯一需要补充的例外。",
+    "source_chunk_ids": [
+      "EX-CH-0032"
+    ],
+    "score": 2,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0021",
+    "kp_ids": [
+      "EX-02-03-01"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "stem": "要放进 try-with-resources 括号里的资源，其类型必须实现：",
+    "options": [
+      {
+        "key": "A",
+        "text": "Serializable"
+      },
+      {
+        "key": "B",
+        "text": "Cloneable"
+      },
+      {
+        "key": "C",
+        "text": "AutoCloseable"
+      },
+      {
+        "key": "D",
+        "text": "Runnable"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "try-with-resources 依赖 AutoCloseable 的 close() 方法，Closeable 是它的子接口（close 抛 IOException）。Serializable 是序列化、Cloneable 是克隆、Runnable 是线程任务，都与资源关闭无关。",
+    "source_chunk_ids": [
+      "EX-CH-0035"
+    ],
+    "score": 2,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0022",
+    "kp_ids": [
+      "EX-02-04-01"
+    ],
+    "type": "multiple",
+    "difficulty": 3,
+    "stem": "捕获异常后，下列哪些属于合理的处理动作？",
+    "options": [
+      {
+        "key": "A",
+        "text": "能恢复就恢复并继续执行"
+      },
+      {
+        "key": "B",
+        "text": "对暂时性故障做有限次重试"
+      },
+      {
+        "key": "C",
+        "text": "当前层处理不了，包装后重新抛出"
+      },
+      {
+        "key": "D",
+        "text": "记录日志后忽略，让程序继续跑"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "四种合理动作是：恢复、重试、包装重抛、转换成返回值或统一响应。D 是典型的「吞异常」：记了日志却当作没发生，故障被静默，程序可能带着错误状态继续运行。",
+    "source_chunk_ids": [
+      "EX-CH-0038"
+    ],
+    "score": 3,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0023",
+    "kp_ids": [
+      "EX-02-04-02"
+    ],
+    "type": "code-completion",
+    "difficulty": 3,
+    "stem": "下面代码要把 SQLException 包装成业务异常并保留根因，横线处应填：",
+    "code": "try {\n    orderDao.insert(order);\n} catch (SQLException e) {\n    // 补全这一行\n    ______\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "throw new OrderException(e.getMessage());"
+      },
+      {
+        "key": "B",
+        "text": "throw new OrderException(\"下单失败\", e);"
+      },
+      {
+        "key": "C",
+        "text": "throw new OrderException(e.toString());"
+      },
+      {
+        "key": "D",
+        "text": "throw e.getCause();"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "包装重抛必须把原异常作为 cause 传进去。A、C 只保留字符串，栈轨迹和 cause 全丢；D 抛的是 SQLException 的 cause（可能为 null），既改变语义还可能触发 NPE。",
+    "common_wrong": {
+      "A": "以为保留 message 就够了，实际丢失了 cause 与原始栈轨迹。"
+    },
+    "source_chunk_ids": [
+      "EX-CH-0040"
+    ],
+    "score": 3,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0024",
+    "kp_ids": [
+      "EX-03-01-01"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "stem": "关于 throw 语句，下列说法正确的是：",
+    "options": [
+      {
+        "key": "A",
+        "text": "throw 后面只能跟 Exception 的子类"
+      },
+      {
+        "key": "B",
+        "text": "throw 后面只能跟 RuntimeException"
+      },
+      {
+        "key": "C",
+        "text": "throw null 会在运行时抛出 NullPointerException"
+      },
+      {
+        "key": "D",
+        "text": "throw 之后的同级语句仍会执行"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "throw 后面只要是 Throwable 实例即可，包括 Error；throw null 合法但运行时抛 NPE；throw 之后的同级代码不可达，编译器会报 unreachable statement。",
+    "source_chunk_ids": [
+      "EX-CH-0042",
+      "EX-CH-0043"
+    ],
+    "score": 2,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0025",
+    "kp_ids": [
+      "EX-03-01-02"
+    ],
+    "type": "judge",
+    "difficulty": 3,
+    "stem": "同一个异常对象可以被多次抛出，并且每次抛出时栈轨迹会更新为最新的位置。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "栈轨迹在异常对象创建时就已经填充，之后重复 throw 不会重算，所以第二次抛出的位置在栈轨迹里看不出来。需要真实位置时，每次抛出都应新建异常对象，或在抛出前调用 fillInStackTrace() 重置。",
+    "source_chunk_ids": [
+      "EX-CH-0044"
+    ],
+    "score": 2,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0026",
+    "kp_ids": [
+      "EX-03-02-01"
+    ],
+    "type": "fill",
+    "difficulty": 2,
+    "stem": "方法签名上声明「可能抛出某类异常、由调用者负责处理」所用的关键字是 ______。",
+    "answer": [
+      "throws"
+    ],
+    "explanation": "throws 写在方法签名上，声明的是可能抛出的异常类型集合，不保证一定发生；throw 是方法体内的语句，作用于具体异常对象。两者经常被混淆。",
+    "source_chunk_ids": [
+      "EX-CH-0045"
+    ],
+    "score": 2,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0027",
+    "kp_ids": [
+      "EX-03-02-02"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "stem": "父类方法声明为 void f() throws IOException，下列子类重写中不合法的是：",
+    "options": [
+      {
+        "key": "A",
+        "text": "void f() throws FileNotFoundException"
+      },
+      {
+        "key": "B",
+        "text": "void f()"
+      },
+      {
+        "key": "C",
+        "text": "void f() throws Exception"
+      },
+      {
+        "key": "D",
+        "text": "void f() throws IOException"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "重写方法声明的受检异常不能比父类更宽泛。FileNotFoundException 是 IOException 的子类（更窄，合法）；不声明合法；原样声明合法；声明 Exception 比 IOException 更宽，编译错误。非受检异常不受此限制。",
+    "source_chunk_ids": [
+      "EX-CH-0009",
+      "EX-CH-0046"
+    ],
+    "score": 3,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0028",
+    "kp_ids": [
+      "EX-03-03-01"
+    ],
+    "type": "code-reading",
+    "difficulty": 3,
+    "stem": "下面代码没有捕获异常，控制台栈轨迹中第一个 at 行指向哪个方法？",
+    "code": "public class Trace {\n    static void a() { b(); }\n\n    static void b() { throw new RuntimeException(\"boom\"); }\n\n    public static void main(String[] args) {\n        a();\n    }\n}",
+    "options": [
+      {
+        "key": "A",
+        "text": "main"
+      },
+      {
+        "key": "B",
+        "text": "a"
+      },
+      {
+        "key": "C",
+        "text": "b"
+      },
+      {
+        "key": "D",
+        "text": "RuntimeException"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "栈轨迹的第 0 帧是异常的抛出点，也就是 b 方法；第 1 帧是调用 b 的 a，第 2 帧是 main。轨迹记录的是「谁调用了谁」，自上而下是抛出点向入口回溯。",
+    "source_chunk_ids": [
+      "EX-CH-0047",
+      "EX-CH-0048"
+    ],
+    "score": 3,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0029",
+    "kp_ids": [
+      "EX-03-03-02"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "stem": "一段混有框架调用的栈轨迹，定位自己代码的问题时应该先看：",
+    "options": [
+      {
+        "key": "A",
+        "text": "最上面的第一行异常消息"
+      },
+      {
+        "key": "B",
+        "text": "第一个包名属于本项目的帧"
+      },
+      {
+        "key": "C",
+        "text": "最后一个帧"
+      },
+      {
+        "key": "D",
+        "text": "main 方法所在的那一行"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "第一行给的是异常类型和消息，不含位置；第一个属于自己项目包的帧才是业务代码出问题的地方。它上面的帧是框架入口，下面的帧是 JDK 内部，通常整段忽略。若整段没有自己的包，说明问题在框架内部。",
+    "source_chunk_ids": [
+      "EX-CH-0049"
+    ],
+    "score": 2,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0030",
+    "kp_ids": [
+      "EX-03-03-03"
+    ],
+    "type": "judge",
+    "difficulty": 3,
+    "stem": "子线程抛出未捕获异常会导致整个 JVM 立即退出。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "未捕获异常默认只终止当前线程，其他线程继续运行；只有主线程终止且没有非守护线程存活时，JVM 才退出。可通过 Thread.setDefaultUncaughtExceptionHandler 统一处理这类异常。",
+    "source_chunk_ids": [
+      "EX-CH-0050",
+      "EX-CH-0051"
+    ],
+    "score": 2,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0031",
+    "kp_ids": [
+      "EX-04-01-01"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "stem": "如果希望调用方必须显式处理某个异常，自定义异常应该继承：",
+    "options": [
+      {
+        "key": "A",
+        "text": "Error"
+      },
+      {
+        "key": "B",
+        "text": "Exception"
+      },
+      {
+        "key": "C",
+        "text": "RuntimeException"
+      },
+      {
+        "key": "D",
+        "text": "Throwable"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "继承 Exception 得到受检异常，调用方不 catch 或不 throws 就无法通过编译；继承 RuntimeException 得到非受检异常，编译器不强制处理；继承 Error 表示 JVM 级问题，业务异常不应这么做。",
+    "source_chunk_ids": [
+      "EX-CH-0054"
+    ],
+    "score": 2,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0032",
+    "kp_ids": [
+      "EX-04-01-02"
+    ],
+    "type": "fill",
+    "difficulty": 2,
+    "stem": "自定义异常建议提供 (String message) 与 (String message, ______) 两个构造器，后者用于保留根因。",
+    "answer": [
+      "Throwable cause",
+      "cause",
+      "Throwable"
+    ],
+    "explanation": "标准的两个构造器是 (String message) 和 (String message, Throwable cause)，后者内部调用 super(message, cause) 建立异常链。缺少后者时，包装重抛很容易丢掉 cause。",
+    "source_chunk_ids": [
+      "EX-CH-0056",
+      "EX-CH-0057"
+    ],
+    "score": 2,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0033",
+    "kp_ids": [
+      "EX-04-02-01"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "stem": "Service 层捕获到 DAO 抛出的 SQLException 后，最合适的做法是：",
+    "options": [
+      {
+        "key": "A",
+        "text": "原样向上抛出 SQLException"
+      },
+      {
+        "key": "B",
+        "text": "包装成业务异常并保留 cause"
+      },
+      {
+        "key": "C",
+        "text": "打印栈轨迹后返回 null"
+      },
+      {
+        "key": "D",
+        "text": "转换成 Error 抛出"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "Service 层不应该把数据库细节暴露给上层，应转译成业务语言并保留 cause；原样抛出会让上层依赖 java.sql；打印后返回 null 是吞异常；抛 Error 语义完全错误。",
+    "source_chunk_ids": [
+      "EX-CH-0058",
+      "EX-CH-0059"
+    ],
+    "score": 3,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0034",
+    "kp_ids": [
+      "EX-04-02-02"
+    ],
+    "type": "judge",
+    "difficulty": 3,
+    "stem": "@RestControllerAdvice 声明的全局异常处理，可以捕获 Filter 中抛出的异常。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "@RestControllerAdvice 处理的是 DispatcherServlet 之后、Controller 层抛出的异常；Filter 在 Servlet 之前执行，其异常不经过 MVC 的异常解析链，需要在 Filter 内部自行处理或交给容器的错误页。",
+    "source_chunk_ids": [
+      "EX-CH-0060"
+    ],
+    "score": 2,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0035",
+    "kp_ids": [
+      "EX-04-02-03"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "stem": "Spring 的 @Transactional 在默认配置下，遇到哪种情况会回滚？",
+    "options": [
+      {
+        "key": "A",
+        "text": "抛出受检异常（如 IOException）"
+      },
+      {
+        "key": "B",
+        "text": "抛出 RuntimeException"
+      },
+      {
+        "key": "C",
+        "text": "抛出任何 Throwable"
+      },
+      {
+        "key": "D",
+        "text": "只有手动调用 setRollbackOnly"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "默认只对 RuntimeException 和 Error 回滚，受检异常默认不回滚，需要显式写 rollbackFor = Exception.class。另一个常见坑是异常被 catch 住没继续抛出，事务拦截器感知不到，同样不回滚。",
+    "source_chunk_ids": [
+      "EX-CH-0062"
+    ],
+    "score": 2,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0036",
+    "kp_ids": [
+      "EX-04-03-01"
+    ],
+    "type": "multiple",
+    "difficulty": 2,
+    "stem": "一条能在生产环境用来排错的异常日志，至少应包含：",
+    "options": [
+      {
+        "key": "A",
+        "text": "用户或请求的标识"
+      },
+      {
+        "key": "B",
+        "text": "关键业务参数（脱敏后）"
+      },
+      {
+        "key": "C",
+        "text": "异常对象本身"
+      },
+      {
+        "key": "D",
+        "text": "完整的数据库连接串与密码"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": "日志要回答「谁、做什么、什么参数、什么异常」。把异常对象作为最后一个参数传给日志框架才会打印栈轨迹；D 属于敏感信息，绝不能写进日志。",
+    "source_chunk_ids": [
+      "EX-CH-0064",
+      "EX-CH-0065"
+    ],
+    "score": 3,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0037",
+    "kp_ids": [
+      "EX-04-03-02"
+    ],
+    "type": "judge",
+    "difficulty": 2,
+    "stem": "生产环境推荐用 printStackTrace 输出异常，因为它比日志框架打印得更详细。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "printStackTrace 输出到标准错误流，没有时间、级别、请求上下文，无法集中采集和切割。它打印的内容和日志框架记录的栈信息本质相同，并不更详细。应把异常对象交给日志框架。",
+    "source_chunk_ids": [
+      "EX-CH-0066"
+    ],
+    "score": 2,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0038",
+    "kp_ids": [
+      "EX-04-04-01"
+    ],
+    "type": "single",
+    "difficulty": 2,
+    "stem": "下列做法中，哪一个不是异常处理反模式？",
+    "options": [
+      {
+        "key": "A",
+        "text": "空的 catch 块"
+      },
+      {
+        "key": "B",
+        "text": "catch (Exception e) 后什么也不做"
+      },
+      {
+        "key": "C",
+        "text": "捕获后包装成业务异常并保留 cause 再抛出"
+      },
+      {
+        "key": "D",
+        "text": "用异常作为循环的正常终止条件"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "包装重抛并保留 cause 是推荐做法。空 catch、一把抓 Exception 不处理、用异常控制流程都是典型反模式：前者掩盖故障，后者让正常逻辑依赖异常，性能和可读性都差。",
+    "source_chunk_ids": [
+      "EX-CH-0007",
+      "EX-CH-0067"
+    ],
+    "score": 2,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0039",
+    "kp_ids": [
+      "EX-04-04-02"
+    ],
+    "type": "single",
+    "difficulty": 1,
+    "stem": "下列哪一组关键字/方法，表示「声明方法可能抛出的异常类型」？",
+    "options": [
+      {
+        "key": "A",
+        "text": "throw"
+      },
+      {
+        "key": "B",
+        "text": "throws"
+      },
+      {
+        "key": "C",
+        "text": "finally"
+      },
+      {
+        "key": "D",
+        "text": "finalize"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "throws 是方法签名的一部分，声明可能抛出的异常类型；throw 是方法体内的语句，抛出具体对象；finally 是必执行代码块；finalize 是 Object 上已废弃的回收前回调。",
+    "source_chunk_ids": [
+      "EX-CH-0068",
+      "EX-CH-0069"
+    ],
+    "score": 2,
+    "tags": []
+  },
+  {
+    "question_id": "EX-Q-0040",
+    "kp_ids": [
+      "EX-04-04-03"
+    ],
+    "type": "single",
+    "difficulty": 3,
+    "stem": "Java 中抛出异常的主要性能开销来自：",
+    "options": [
+      {
+        "key": "A",
+        "text": "throw 关键字的语法解析"
+      },
+      {
+        "key": "B",
+        "text": "创建异常对象并填充栈轨迹"
+      },
+      {
+        "key": "C",
+        "text": "catch 块编译成的字节码"
+      },
+      {
+        "key": "D",
+        "text": "JVM 启动时的类加载"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "开销集中在构造异常对象与 fillInStackTrace（需要遍历当前线程的栈）。因此不要在高频循环里用异常做流程控制；关闭栈轨迹可以降低开销，但会丢失调用栈，属于有代价的优化。",
+    "source_chunk_ids": [
+      "EX-CH-0070"
+    ],
+    "score": 3,
+    "tags": []
+  }
+]

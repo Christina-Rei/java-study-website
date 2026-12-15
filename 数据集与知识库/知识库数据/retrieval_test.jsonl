@@ -1,0 +1,30 @@
+{"case_id": "RT-001", "category": "concept", "query": "受检异常和非受检异常到底怎么区分", "expected_chunk_ids": ["EX-CH-0001", "EX-CH-0014"]}
+{"case_id": "RT-002", "category": "concept", "query": "异常链是什么，cause 有什么用", "expected_chunk_ids": ["EX-CH-0022"]}
+{"case_id": "RT-003", "category": "concept", "query": "Error 和 Exception 有什么区别，Error 要不要捕获", "expected_chunk_ids": ["EX-CH-0015"]}
+{"case_id": "RT-004", "category": "concept", "query": "为什么要用异常，直接返回错误码不行吗", "expected_chunk_ids": ["EX-CH-0010"]}
+{"case_id": "RT-005", "category": "concept", "query": "什么时候应该设计成受检异常", "expected_chunk_ids": ["EX-CH-0019"]}
+{"case_id": "RT-006", "category": "concept", "query": "常见的内置异常有哪些", "expected_chunk_ids": ["EX-CH-0008", "EX-CH-0025"]}
+{"case_id": "RT-007", "category": "syntax", "query": "catch 里面子类和父类谁写在前面", "expected_chunk_ids": ["EX-CH-0003"]}
+{"case_id": "RT-008", "category": "syntax", "query": "多个异常合并成一个 catch 怎么写", "expected_chunk_ids": ["EX-CH-0030"]}
+{"case_id": "RT-009", "category": "syntax", "query": "try-with-resources 的写法是什么", "expected_chunk_ids": ["EX-CH-0035"]}
+{"case_id": "RT-010", "category": "syntax", "query": "子类重写方法能不能抛更宽的异常", "expected_chunk_ids": ["EX-CH-0009", "EX-CH-0046"]}
+{"case_id": "RT-011", "category": "syntax", "query": "throw null 会怎么样", "expected_chunk_ids": ["EX-CH-0043"]}
+{"case_id": "RT-012", "category": "syntax", "query": "Java 9 以后 try 括号里能直接用外面的变量吗", "expected_chunk_ids": ["EX-CH-0036"]}
+{"case_id": "RT-013", "category": "code-output", "query": "finally 里写 return 最后返回哪个值", "expected_chunk_ids": ["EX-CH-0004"]}
+{"case_id": "RT-014", "category": "code-output", "query": "try 里面抛异常之后剩下的代码还执行吗", "expected_chunk_ids": ["EX-CH-0027"]}
+{"case_id": "RT-015", "category": "code-output", "query": "同一个异常对象抛两次，栈轨迹一样吗", "expected_chunk_ids": ["EX-CH-0044"]}
+{"case_id": "RT-016", "category": "code-output", "query": "三层调用最后栈轨迹第一帧是谁", "expected_chunk_ids": ["EX-CH-0048"]}
+{"case_id": "RT-017", "category": "code-output", "query": "Integer 是 null 赋值给 int 会报什么错", "expected_chunk_ids": ["EX-CH-0024"]}
+{"case_id": "RT-018", "category": "code-output", "query": "循环重试三次的输出顺序是什么", "expected_chunk_ids": ["EX-CH-0039"]}
+{"case_id": "RT-019", "category": "debug", "query": "报错 unreported exception 是什么意思", "expected_chunk_ids": ["EX-CH-0002"]}
+{"case_id": "RT-020", "category": "debug", "query": "栈轨迹一大堆框架调用，怎么找自己的代码", "expected_chunk_ids": ["EX-CH-0049"]}
+{"case_id": "RT-021", "category": "debug", "query": "日志里只有一句话没有 Caused by，根因去哪了", "expected_chunk_ids": ["EX-CH-0040"]}
+{"case_id": "RT-022", "category": "debug", "query": "子线程抛异常了主线程还在跑吗", "expected_chunk_ids": ["EX-CH-0050", "EX-CH-0051"]}
+{"case_id": "RT-023", "category": "debug", "query": "同一个错误在日志里打印了四遍怎么回事", "expected_chunk_ids": ["EX-CH-0053"]}
+{"case_id": "RT-024", "category": "debug", "query": "关闭资源的时候又抛异常，原来的异常去哪了", "expected_chunk_ids": ["EX-CH-0033"]}
+{"case_id": "RT-025", "category": "confusable", "query": "throw 和 throws 有什么区别", "expected_chunk_ids": ["EX-CH-0068"]}
+{"case_id": "RT-026", "category": "confusable", "query": "final、finally、finalize 三者什么关系", "expected_chunk_ids": ["EX-CH-0069"]}
+{"case_id": "RT-027", "category": "confusable", "query": "catch 和 finally 谁先执行", "expected_chunk_ids": ["EX-CH-0032"]}
+{"case_id": "RT-028", "category": "confusable", "query": "包装异常和异常转译是一回事吗", "expected_chunk_ids": ["EX-CH-0041"]}
+{"case_id": "RT-029", "category": "no-answer", "query": "Java 反射怎么创建对象", "expected_chunk_ids": [], "expect_refusal": true}
+{"case_id": "RT-030", "category": "no-answer", "query": "MySQL 索引失效的几种场景", "expected_chunk_ids": [], "expect_refusal": true}

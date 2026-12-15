@@ -1,0 +1,7 @@
+source_id,title,author,url_or_isbn,type,fetched_at,license_note,raw_file,chars,used_for,status
+SRC-ORACLE-01,The Java Tutorials — Exceptions,Oracle,https://docs.oracle.com/javase/tutorial/essential/exceptions/,官方教程,2026-12-03,Oracle 文档学习用途注明出处,原始数据/SRC-ORACLE-01.md,2139,概念与示例主体,已整理
+SRC-JLS-01,Java Language Specification SE 17 Chapter 11,Oracle,https://docs.oracle.com/javase/specs/jls/se17/html/jls-11.html,语言规范,2026-12-03,规范文本引用条款号,原始数据/SRC-JLS-01.md,1546,受检异常与重写规则权威依据,已整理
+SRC-JDKAPI-01,JDK 17 API — Throwable / AutoCloseable,Oracle,https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Throwable.html,API 文档,2026-12-03,学习用途,原始数据/SRC-JDKAPI-01.md,1658,方法语义与抑制异常,已整理
+SRC-SPRING-01,Spring Framework Reference — Exception Handling,Spring,https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-exceptionhandler.html,框架文档,2026-12-03,仅作应用案例不计入核心考点,原始数据/SRC-SPRING-01.md,1242,分层与统一异常处理,已整理
+SRC-EJ-01,Effective Java 第3版 第10章 异常,Joshua Bloch,ISBN 978-0134685991,书籍,2026-12-03,要点摘录注明书名与条目号,原始数据/SRC-EJ-01.md,1261,设计观点与反模式,已整理
+SRC-COURSE-01,课程PPT / 教材 异常处理章,任课教师,【待补】,课程材料,【待补】,课堂材料仅组内使用,原始数据/SRC-COURSE-01.md,717,考点与术语对齐,待补充
