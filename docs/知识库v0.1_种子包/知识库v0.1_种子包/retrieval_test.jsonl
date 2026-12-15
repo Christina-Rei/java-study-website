@@ -1,6 +1,0 @@
-{"case_id": "RT-001", "category": "concept", "query": "受检异常和非受检异常到底怎么区分", "expected_chunk_ids": ["EX-CH-0001"], "notes": "概念型，期望命中体系说明"}
-{"case_id": "RT-002", "category": "syntax", "query": "catch 里面子类和父类谁写在前面", "expected_chunk_ids": ["EX-CH-0003"], "notes": "规则型"}
-{"case_id": "RT-003", "category": "code-output", "query": "finally 里写 return 最后返回哪个值", "expected_chunk_ids": ["EX-CH-0004"], "notes": "输出预测型"}
-{"case_id": "RT-004", "category": "debug", "query": "报错 unreported exception 是什么意思", "expected_chunk_ids": ["EX-CH-0002"], "notes": "报错信息→规则"}
-{"case_id": "RT-005", "category": "code-output", "query": "try-with-resources 里 close 也抛异常会怎样", "expected_chunk_ids": ["EX-CH-0005"], "notes": "抑制异常"}
-{"case_id": "RT-006", "category": "no-answer", "query": "Java 反射怎么创建对象", "expected_chunk_ids": [], "expect_refusal": true, "notes": "超纲问题，应明确拒答"}
