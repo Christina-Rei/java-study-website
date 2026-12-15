@@ -1,5 +1,6 @@
 server:
-  port: 8080
+  # 默认 8080；被占用时由 PortConfig 自动递增寻找空闲端口；也可用 SERVER_PORT 指定固定端口
+  port: ${SERVER_PORT:8080}
 
 spring:
   servlet:

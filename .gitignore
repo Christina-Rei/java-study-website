@@ -1,5 +1,6 @@
 # ===== 后端（Maven / Java） =====
 backend/target/
+/target/
 *.class
 *.jar
 *.war

@@ -23,6 +23,16 @@ function Wait-ZhixueReady($process, $url) {
     }
     throw "等待 $url/api/home 超时。请检查数据库和日志 $homeDir"
 }
+
+function Get-FreePort([int]$Start) {
+    for ($p = $Start; $p -lt $Start + 100; $p++) {
+        $listener = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, $p)
+        try { $listener.Start(); $listener.Stop(); return $p }
+        catch { }
+    }
+    throw "在 $Start 附近找不到空闲端口，请检查端口占用"
+}
+
 try {
     New-Item -ItemType Directory -Force -Path $homeDir | Out-Null
     if (!$SmokeTest) {
@@ -43,11 +53,11 @@ try {
         }
     }
     $env:DEEPSEEK_API_KEY = $null
-    if ($WebPort -eq $ApiPort) {throw '前后端端口不能相同'}
-    foreach ($port in @($ApiPort,$WebPort)) {
-        $listener = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, $port)
-        try { $listener.Start() } catch { throw "本机端口 $port 被占用，请先关闭已有服务。" } finally { $listener.Stop() }
-    }
+    $ApiPort = Get-FreePort $ApiPort
+    $WebPort = Get-FreePort $WebPort
+    if ($WebPort -eq $ApiPort) { $WebPort = Get-FreePort ($ApiPort + 1) }
+    $api = "http://127.0.0.1:$ApiPort"
+    $web = "http://127.0.0.1:$WebPort"
     foreach ($cmd in @('node.exe','npm.cmd','mvn.cmd')) {
         if (!(Get-Command $cmd -ErrorAction SilentlyContinue)) {throw "缺少 $cmd，请安装 JDK 17、Maven 和 Node.js 20 并配置 PATH。"}
     }
