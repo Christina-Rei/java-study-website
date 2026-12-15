@@ -16,6 +16,7 @@ public class QuestionVO {
     private String stem;
     private String code;
     private List<Map<String, Object>> options;
+    private Map<String, Object> judgeRules;
     private Integer score;
     private List<String> tags;
 }

@@ -48,7 +48,7 @@ public class AiService {
         AiConversation conv;
         if (req.getConversationId() != null) {
             conv = aiConversationMapper.selectById(req.getConversationId());
-            if (conv == null || (conv.getUserId() != null && !conv.getUserId().equals(userId))) {
+            if (conv == null || !userId.equals(conv.getUserId())) {
                 throw new BizException(ErrorCode.NOT_FOUND);
             }
         } else {
@@ -159,7 +159,7 @@ public class AiService {
     /** 会话消息列表 */
     public List<MessageVO> listMessages(Long userId, Long conversationId) {
         AiConversation conv = aiConversationMapper.selectById(conversationId);
-        if (conv == null || (conv.getUserId() != null && !conv.getUserId().equals(userId))) {
+        if (conv == null || !userId.equals(conv.getUserId())) {
             throw new BizException(ErrorCode.NOT_FOUND);
         }
         return aiMessageMapper.selectList(new LambdaQueryWrapper<AiMessage>()

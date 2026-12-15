@@ -8,7 +8,14 @@ import lombok.Data;
 public class ChatRequest {
 
     @NotBlank(message = "问题不能为空")
+    @jakarta.validation.constraints.Size(max = 12000)
     private String message;
+    private boolean thinking;
+    private boolean webSearch;
+    private boolean hint;
+    private Long parentId;
+    @jakarta.validation.constraints.Size(max = 5)
+    private java.util.List<Long> files = java.util.List.of();
 
     /** 会话 ID，续接多轮；不传则新建会话 */
     private Long conversationId;

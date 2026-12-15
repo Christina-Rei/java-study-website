@@ -39,9 +39,13 @@ public class Question {
     @TableField(typeHandler = JacksonTypeHandler.class)
     private List<Map<String, Object>> options;
 
-    /** 答案数组 ["B"] / ["A","C"] / 填空多答案 */
+    /** 答案数组 ["B"] / ["A","C"] / 填空多答案；代码补全题为参考答案代码 */
     @TableField(typeHandler = JacksonTypeHandler.class)
     private List<String> answer;
+
+    /** 代码补全判题规则 {"required":[...],"forbidden":[...]}，仅 code-completion 使用 */
+    @TableField(typeHandler = JacksonTypeHandler.class)
+    private Map<String, Object> judgeRules;
 
     /** 解析 */
     private String explanation;
