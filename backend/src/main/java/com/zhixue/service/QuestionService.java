@@ -24,6 +24,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
@@ -211,18 +212,26 @@ public class QuestionService {
         vo.setStem(q.getStem());
         vo.setCode(q.getCode());
         vo.setOptions(q.getOptions());
+        vo.setJudgeRules(q.getJudgeRules());
         vo.setScore(q.getScore());
         vo.setTags(q.getTags());
         return vo;
     }
 
-    /** 判题规则（后端功能清单 §3）：单选/判断/代码阅读精确匹配；多选无序集合相等；填空大小写不敏感多答案 */
+    /** 判题规则（后端功能清单 §3）：单选/判断/代码阅读精确匹配；多选无序集合相等；填空大小写不敏感多答案；代码补全按规则匹配 */
     private boolean judge(Question q, List<String> userAnswer) {
-        List<String> correct = q.getAnswer();
-        if (userAnswer == null || correct == null || correct.isEmpty() || userAnswer.isEmpty()) {
+        if (userAnswer == null || userAnswer.isEmpty()) {
             return false;
         }
-        switch (q.getType() == null ? "" : q.getType()) {
+        String type = q.getType() == null ? "" : q.getType();
+        if ("code-completion".equals(type)) {
+            return judgeCodeCompletion(q, userAnswer);
+        }
+        List<String> correct = q.getAnswer();
+        if (correct == null || correct.isEmpty()) {
+            return false;
+        }
+        switch (type) {
             case "multiple":
                 return new HashSet<>(correct).equals(new HashSet<>(userAnswer));
             case "fill":
@@ -237,8 +246,49 @@ public class QuestionService {
                     }
                 }
                 return false;
-            default: // single / judge / code-reading / code-completion
+            default: // single / judge / code-reading
                 return correct.get(0).equals(userAnswer.get(0));
         }
+    }
+
+    /**
+     * 代码补全判题：读取 judge_rules（{required:[...], forbidden:[...]}）。
+     * <p>匹配前去除用户代码与规则串中的全部空白，再做大小写敏感的子串匹配，
+     * 以容忍换行、空格等排版差异。required 全部出现且 forbidden 全部不出现则判对；
+     * 未配置规则时回退为「与参考答案（answer[0]）去空白后精确相等」。</p>
+     */
+    private boolean judgeCodeCompletion(Question q, List<String> userAnswer) {
+        String code = stripWhitespace(userAnswer.get(0));
+        if (code.isEmpty()) {
+            return false;
+        }
+        Map<String, Object> rules = q.getJudgeRules();
+        if (rules == null) {
+            List<String> correct = q.getAnswer();
+            if (correct == null || correct.isEmpty()) {
+                return false;
+            }
+            return stripWhitespace(correct.get(0)).equals(code);
+        }
+        if (rules.get("required") instanceof List<?> required) {
+            for (Object r : required) {
+                if (r != null && !code.contains(stripWhitespace(String.valueOf(r)))) {
+                    return false;
+                }
+            }
+        }
+        if (rules.get("forbidden") instanceof List<?> forbidden) {
+            for (Object f : forbidden) {
+                if (f != null && code.contains(stripWhitespace(String.valueOf(f)))) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    /** 去除所有空白字符（空格/制表符/换行），用于代码归一化比较 */
+    private String stripWhitespace(String s) {
+        return s == null ? "" : s.replaceAll("\\s+", "");
     }
 }

@@ -19,11 +19,13 @@ const submitted = ref(false)
 const radio = ref('')
 const checks = ref([])
 const fillText = ref('')
+const codeText = ref('')
 const submitting = ref(false)
 let startedAt = Date.now()
 
 const isMulti = computed(() => q.value && q.value.type === 'multiple')
 const isFill = computed(() => q.value && q.value.type === 'fill')
+const isCodeCompletion = computed(() => q.value && q.value.type === 'code-completion')
 
 async function load() {
   loading.value = true
@@ -33,6 +35,7 @@ async function load() {
   radio.value = ''
   checks.value = []
   fillText.value = ''
+  codeText.value = ''
   startedAt = Date.now()
 
   const cached = kb.questionById[props.qid]
@@ -46,6 +49,9 @@ async function load() {
     /* 错误已提示 */
   } finally {
     loading.value = false
+    if (q.value && q.value.type === 'code-completion') {
+      codeText.value = q.value.code || ''
+    }
   }
 }
 
@@ -58,6 +64,9 @@ async function submit() {
   if (isFill.value) {
     user = [fillText.value.trim()]
     if (!user[0]) return ElMessage.warning('请先填写答案')
+  } else if (isCodeCompletion.value) {
+    user = [codeText.value.trim()]
+    if (!user[0]) return ElMessage.warning('请先补全代码')
   } else {
     user = isMulti.value ? [...checks.value] : (radio.value ? [radio.value] : [])
     if (!user.length) return ElMessage.warning('请先选择答案')
@@ -89,9 +98,14 @@ function retry() {
   radio.value = ''
   checks.value = []
   fillText.value = ''
+  codeText.value = isCodeCompletion.value ? (q.value && q.value.code || '') : ''
   result.value = null
   submitted.value = false
   startedAt = Date.now()
+}
+
+function resetCode() {
+  codeText.value = q.value && q.value.code || ''
 }
 
 function answerText() {
@@ -116,12 +130,21 @@ function optionText(key) {
   return o ? o.text : ''
 }
 
-// 下一题：按题库列表顺序推进
+// 上一题 / 下一题：按题库列表顺序推进
 const qlist = computed(() => kb.questions)
+const prevQuestion = computed(() => {
+  const i = qlist.value.findIndex(x => x.questionId === props.qid)
+  return i > 0 ? qlist.value[i - 1] : null
+})
 const nextQuestion = computed(() => {
   const i = qlist.value.findIndex(x => x.questionId === props.qid)
   return i >= 0 && i < qlist.value.length - 1 ? qlist.value[i + 1] : null
 })
+function goPrev() {
+  if (prevQuestion.value) {
+    router.push({ name: 'question', params: { qid: prevQuestion.value.questionId } })
+  }
+}
 function goNext() {
   if (nextQuestion.value) {
     router.push({ name: 'question', params: { qid: nextQuestion.value.questionId } })
@@ -139,6 +162,7 @@ function goNext() {
       <div style="display: flex; gap: 8px">
         <el-button @click="router.push({name:'assistant',query:{qid, hint: submitted ? '0' : '1'}})">{{submitted?'让 AI 讲解':'获取提示'}}</el-button>
         <el-button @click="router.push({ name: 'practice' })">返回题库</el-button>
+        <el-button :disabled="!prevQuestion" @click="goPrev">上一题</el-button>
         <el-button type="primary" :disabled="!nextQuestion" @click="goNext">下一题</el-button>
       </div>
     </div>
@@ -152,26 +176,45 @@ function goNext() {
           <span class="q-progress">{{ q.questionId }}</span>
         </div>
         <h2 class="q-stem">{{ q.stem }}</h2>
-        <CodeBlock v-if="q.code" :code="q.code" :filename="q.questionId + '.java'" class="q-code" />
+        <!-- 代码补全：可编辑代码块，直接在代码里书写/补全 -->
+        <div v-if="isCodeCompletion" class="code-editor">
+          <div class="code-head">
+            <span><span class="dot"><i></i><i></i><i></i></span>{{ q.questionId }}.java（可直接编辑补全）</span>
+            <el-button link size="small" @click="resetCode">重置代码</el-button>
+          </div>
+          <textarea
+            v-model="codeText"
+            class="code-editor-area"
+            :rows="12"
+            spellcheck="false"
+            :disabled="submitted"
+          ></textarea>
+        </div>
 
-        <el-input
-          v-if="isFill"
-          v-model="fillText"
-          placeholder="填写关键字或动作，如：捕获 / catch / try-catch"
-          :disabled="submitted"
-        />
+        <!-- 其它带代码的题（代码阅读）：只读代码块 -->
+        <CodeBlock v-else-if="q.code" :code="q.code" :filename="q.questionId + '.java'" class="q-code" />
 
-        <el-radio-group v-else-if="!isMulti" v-model="radio" class="options" :disabled="submitted">
-          <el-radio v-for="o in q.options" :key="o.key" :value="o.key" class="option" border>
-            {{ o.key }}. {{ o.text }}
-          </el-radio>
-        </el-radio-group>
+        <!-- 非代码补全的作答区 -->
+        <template v-if="!isCodeCompletion">
+          <el-input
+            v-if="isFill"
+            v-model="fillText"
+            placeholder="填写关键字或动作，如：捕获 / catch / try-catch"
+            :disabled="submitted"
+          />
 
-        <el-checkbox-group v-else v-model="checks" class="options" :disabled="submitted">
-          <el-checkbox v-for="o in q.options" :key="o.key" :value="o.key" class="option" border>
-            {{ o.key }}. {{ o.text }}
-          </el-checkbox>
-        </el-checkbox-group>
+          <el-radio-group v-else-if="!isMulti" v-model="radio" class="options" :disabled="submitted">
+            <el-radio v-for="o in q.options" :key="o.key" :value="o.key" class="option" border>
+              {{ o.key }}. {{ o.text }}
+            </el-radio>
+          </el-radio-group>
+
+          <el-checkbox-group v-else v-model="checks" class="options" :disabled="submitted">
+            <el-checkbox v-for="o in q.options" :key="o.key" :value="o.key" class="option" border>
+              {{ o.key }}. {{ o.text }}
+            </el-checkbox>
+          </el-checkbox-group>
+        </template>
 
         <el-alert
           v-if="submitted && result"
@@ -220,6 +263,15 @@ function goNext() {
 .q-meta .q-progress { margin-left: auto; color: var(--text-placeholder); font-size: 11px; }
 .q-stem { margin: 0 0 16px; font-size: 16px; line-height: 1.7; color: var(--text-primary); }
 .q-code { margin: 0 0 18px; }
+.code-editor { border-radius: 9px; overflow: hidden; background: var(--bg-code); border: 1px solid var(--border-light); }
+.code-editor-area {
+  display: block; width: 100%;
+  padding: 14px 16px;
+  font: 12px/1.8 'SF Mono', 'Cascadia Code', Consolas, 'Courier New', monospace;
+  background: transparent; color: var(--code-text);
+  border: none; outline: none; resize: vertical;
+  min-height: 220px; box-sizing: border-box;
+}
 .options { display: flex; flex-direction: column; gap: 9px; width: 100%; }
 .option { margin: 0; width: 100%; height: auto; padding: 10px 13px; }
 .feedback { margin-top: 16px; }

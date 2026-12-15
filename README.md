@@ -184,8 +184,39 @@ curl http://127.0.0.1:8080/api/home
 | `DB_USERNAME` | `root` | MySQL 账号 |
 | `DB_PASSWORD` | `root` | MySQL 密码 |
 | `JWT_SECRET` | 内置开发值 | JWT 签名密钥，**生产务必更换** |
+| `DEEPSEEK_API_KEY` | 空 | DeepSeek API 密钥；为空时学习助手走「本地知识库检索」模式 |
+| `DEEPSEEK_MODEL` | `deepseek-flash` | DeepSeek 模型名（可选 `deepseek-v4-pro` 等） |
+| `DEEPSEEK_BASE_URL` | `https://api.deepseek.com` | DeepSeek API 地址 |
+| `AI_DAILY_LIMIT` | `20` | 每日在线调用次数上限 |
+| `AI_PER_MINUTE` / `AI_SITE_PER_MINUTE` | `5` / `15` | 个人 / 全站每分钟限流 |
+| `AI_DAILY_BUDGET` / `AI_MONTHLY_BUDGET` | `5` / `50` | 日 / 月预算（人民币，按单价预估） |
+| `AI_WEB_ENABLED` | `true` | 是否允许联网搜索 |
+| `AI_MAX_OUTPUT` | `4096` | 单次最大输出 token |
 
 > 生产环境通过 `/opt/java-zhixue/backend/env`（systemd `EnvironmentFile`）注入，本地开发可直接 `export`。
+
+## AI 接入（DeepSeek API）
+
+学习助手的对话生成依赖 DeepSeek，接入只需配置一个密钥，其余走默认值：
+
+1. 到 [DeepSeek 开放平台](https://platform.deepseek.com/) 创建 API Key（形如 `sk-…`）。
+2. 通过**环境变量**注入，**不要把密钥写进代码或提交到 Git**：
+
+   ```bash
+   # 本地开发（Windows Git Bash）
+   export DEEPSEEK_API_KEY=sk-你的密钥
+
+   # 或双击根目录「配置密钥.cmd」，用 Windows 账户加密保存到仓库外
+   # （%LOCALAPPDATA%\JavaZhixue\deepseek.dpapi），不会上传 GitHub
+
+   # 云服务器（systemd EnvironmentFile）
+   echo 'DEEPSEEK_API_KEY=sk-你的密钥' | sudo tee -a /opt/java-zhixue/backend/env
+   sudo systemctl restart java-zhixue-backend
+   ```
+
+3. 重启后端后，学习助手自动从「本地检索」切换为「DeepSeek」模式，支持流式问答与联网搜索。
+
+**安全提醒**：密钥只放后端环境变量；`.gitignore` 已忽略 `.env`、`.env.local`、`/deploy/env`、`*.dpapi`；提交前用 `git grep -n "sk-"` 自检。前端任何 `VITE_*` 变量都会暴露到浏览器，切勿把密钥写进前端。
 
 ## 数据库说明
 

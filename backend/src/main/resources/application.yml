@@ -64,7 +64,7 @@ zhixue:
     secret: ${JWT_SECRET:java-zhixue-jwt-secret-please-change-in-prod}
   # 知识库版本（随知识库种子包抬版本）
   kb:
-    version: 0.1.0
+    version: 1.0.0
     # 知识库导入接口（POST /api/kb/import）开关；生产可关
     import-enabled: ${KB_IMPORT_ENABLED:true}
     # 导入令牌：非空则需请求头 X-Admin-Token 匹配

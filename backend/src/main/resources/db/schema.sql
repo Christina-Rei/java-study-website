@@ -133,6 +133,7 @@ CREATE TABLE `question` (
   `common_wrong` JSON        DEFAULT NULL COMMENT '易错提示{"A":"..."}',
   `score`        INT         NOT NULL DEFAULT 2 COMMENT '分值',
   `tags`         JSON        DEFAULT NULL COMMENT '标签数组',
+  `judge_rules`  JSON        DEFAULT NULL COMMENT '代码补全判题规则{required[],forbidden[]}',
   `status`       TINYINT     NOT NULL DEFAULT 1 COMMENT '1启用/0弃用',
   `kb_version`   VARCHAR(20) NOT NULL COMMENT '知识库版本',
   `created_at`   DATETIME    NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',

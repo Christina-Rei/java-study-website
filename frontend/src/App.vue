@@ -1,21 +1,26 @@
 <script setup>
 import { ref, watch, computed } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import AppSidebar from './components/AppSidebar.vue'
 import AppTopbar from './components/AppTopbar.vue'
 import AiAssistant from './components/AiAssistant.vue'
 import SearchDialog from './components/SearchDialog.vue'
-import { store } from './store'
+import { store, isLoggedIn } from './store'
 import { kb } from './api/kbStore'
 
 const aiVisible = ref(false)
 const searchVisible = ref(false)
 const route = useRoute()
+const router = useRouter()
 
 const isLogin = computed(() => route.name === 'login')
 
 function openAi() {
   if (route.name === 'assistant') return
+  if (!isLoggedIn()) {
+    router.push({ name: 'login', query: { redirect: route.fullPath } })
+    return
+  }
   aiVisible.value = true
 }
 function openSearch() {
