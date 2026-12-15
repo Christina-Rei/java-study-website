@@ -1,8 +1,13 @@
 <script setup>
 import { useRouter } from 'vue-router'
+import { store, toggleTheme } from '../store'
 
 const emit = defineEmits(['open-ai', 'open-search'])
 const router = useRouter()
+
+function goProfile() {
+  router.push({ name: 'profile' })
+}
 </script>
 
 <template>
@@ -13,13 +18,17 @@ const router = useRouter()
       <kbd>Ctrl K</kbd>
     </button>
     <div class="top-actions">
-      <button class="ai-toolbar-button" @click="emit('open-ai')">
+      <button v-if="$route.name!=='assistant'" class="ai-toolbar-button"  @click="emit('open-ai')">
         <span class="spark">✦</span><b>AI助手</b>
       </button>
-      <button class="profile-button" @click="router.push({ name: 'profile' })">
-        <span class="avatar">李</span>
-        <span class="profile-name">李明<small>初级学习者</small></span>
-        <span class="chevron">⌄</span>
+      <button
+        class="theme-toggle"
+        :title="store.theme === 'dark' ? '切换明亮主题' : '切换黑暗主题'"
+        @click="toggleTheme"
+      >{{ store.theme === 'dark' ? '☀' : '☾' }}</button>
+      <button class="profile-button" @click="goProfile">
+        <span class="avatar">{{ (store.user && (store.user.nickname || store.user.username)) ? (store.user.nickname || store.user.username).slice(0, 1) : '访' }}</span>
+        <span class="profile-name">{{ store.user ? (store.user.nickname || store.user.username) : '未登录' }}</span>
       </button>
     </div>
   </header>
@@ -31,9 +40,9 @@ const router = useRouter()
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(14, 20, 32, 0.9);
+  background: var(--bg-topbar);
   backdrop-filter: blur(8px);
-  border-bottom: 1px solid #262f42;
+  border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
   gap: 14px;
@@ -42,10 +51,10 @@ const router = useRouter()
 .search-box {
   width: 320px;
   height: 42px;
-  border: 1px solid #262f42;
+  border: 1px solid var(--border);
   border-radius: 10px;
-  background: #111826;
-  color: #66748c;
+  background: var(--bg-input);
+  color: var(--text-placeholder);
   display: flex;
   align-items: center;
   gap: 9px;
@@ -53,25 +62,25 @@ const router = useRouter()
   text-align: left;
   cursor: pointer;
 }
-.search-box:hover { border-color: #34405c; }
-.search-symbol { font-size: 20px; transform: rotate(-15deg); color: #66748c; }
+.search-box:hover { border-color: var(--border-strong); }
+.search-symbol { font-size: 20px; transform: rotate(-15deg); color: var(--text-placeholder); }
 .search-box .placeholder { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .search-box kbd {
   margin-left: auto;
-  border: 1px solid #262f42;
+  border: 1px solid var(--border);
   border-radius: 6px;
-  background: #1a2233;
+  background: var(--bg-elevated);
   padding: 2px 8px;
-  color: #66748c;
+  color: var(--text-placeholder);
   font-size: 11px;
 }
 .top-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 .ai-toolbar-button {
   height: 38px;
-  border: 1px solid #262f42;
+  border: 1px solid var(--border);
   border-radius: 9px;
-  background: #1a2233;
-  color: #a9b5c9;
+  background: var(--bg-elevated);
+  color: var(--text-regular);
   display: flex;
   align-items: center;
   gap: 7px;
@@ -79,41 +88,52 @@ const router = useRouter()
   font-size: 12.5px;
   cursor: pointer;
 }
-.ai-toolbar-button:hover { border-color: #3b4a6b; color: #7aa4ff; }
+.ai-toolbar-button:hover { border-color: var(--border-strong); color: var(--primary-strong); }
 .ai-toolbar-button .spark {
   width: 22px;
   height: 22px;
   border-radius: 6px;
-  background: linear-gradient(135deg, #5b8cff, #8b7ff0);
+  background: linear-gradient(135deg, var(--primary), var(--violet));
   color: #fff;
   display: grid;
   place-items: center;
   font-size: 12px;
 }
+.theme-toggle {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg-elevated);
+  color: var(--text-regular);
+  font-size: 16px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--border-strong); color: var(--primary-strong); }
 .profile-button {
   display: flex;
   align-items: center;
   gap: 9px;
   height: 44px;
-  padding: 0 6px 0 8px;
+  padding: 0 8px;
   border-radius: 10px;
   background: transparent;
   border: 0;
   cursor: pointer;
 }
-.profile-button:hover { background: #1a2233; }
+.profile-button:hover { background: var(--bg-elevated); }
 .avatar {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #7aa4ff, #8b7ff0);
+  background: linear-gradient(135deg, var(--primary-strong), var(--violet));
   color: #fff;
   display: grid;
   place-items: center;
   font-weight: 700;
   font-size: 14px;
 }
-.profile-name { text-align: left; font-size: 12.5px; font-weight: 700; line-height: 1.2; color: #e8eefb; }
-.profile-name small { display: block; font-size: 10px; color: #66748c; font-weight: 400; margin-top: 3px; }
-.chevron { color: #66748c; }
+.profile-name { font-size: 12.5px; font-weight: 700; color: var(--text-primary); }
 </style>

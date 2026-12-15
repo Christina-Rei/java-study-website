@@ -1,4 +1,4 @@
-// 题库：8 道种子题，覆盖 6 个叶子知识点，与知识库 questions.json 严格对应
+// 题库数据（与知识库 questions.json 对应）
 export const questions = [
   { id: 'EX-Q-0001', kp: ['EX-01-03-01'], type: 'single', difficulty: 1,
     stem: '下列哪一个异常属于受检异常（checked exception）？',

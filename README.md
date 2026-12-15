@@ -22,7 +22,11 @@ src/
 ├── store/index.js          # 轻量响应式状态（错题本 + AI 上下文）
 ├── styles/main.css         # 全局样式与 Element Plus 深色主题定制
 ├── utils/highlight.js      # Java 语法高亮 + 剪贴板
-├── data/
+├── api/
+│   ├── index.js            # 后端 27 个接口的封装（认证/用户/知识/题库/记录/AI）
+│   ├── kbStore.js          # 知识库响应式数据仓库（拉取知识树/题目，构建前端视图结构）
+│   └── request.js          # 统一请求封装（fetch + 鉴权头 + code 拦截）
+├── data/                   # 静态参考数据（DIFF 等常量，原型期数据）
 │   ├── tree.js             # 知识树（4 模块 / 16 分组 / 36 叶子，56 节点）
 │   ├── content.js          # 36 个叶子知识点的讲解内容
 │   ├── questions.js        # 8 道种子题
@@ -64,4 +68,4 @@ npm run preview
 
 - 数据层与知识库种子包（`knowledge_points.json` / `questions.json`）严格对应，题目通过 `kp_ids` 稳定关联知识点。
 - 题库 8 道题按题型分渲染器：单选 / 多选 / 判断 / 填空 / 代码阅读；未配置题目的叶子知识点显示明确空状态。
-- 前端不直连后端，AI 助手为模拟实现（关键词检索知识库 + 超纲拒答 + 来源引用），后续可替换为真实后端接口。
+- 前端通过 `/api` 调用后端真实接口（知识树 / 题库 / 认证 / AI 问答 / 学习记录），封装见 `src/api/`；本地开发用 Vite 代理转发到 `http://localhost:8080`，生产由 Nginx 反向代理（见根目录 `deploy/nginx.conf`）。

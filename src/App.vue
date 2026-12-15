@@ -1,18 +1,26 @@
 <script setup>
-import { ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { ref, watch, computed } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import AppSidebar from './components/AppSidebar.vue'
 import AppTopbar from './components/AppTopbar.vue'
 import AiAssistant from './components/AiAssistant.vue'
 import SearchDialog from './components/SearchDialog.vue'
-import { store } from './store'
-import { leafById, moduleById, groupById } from './data'
+import { store, isLoggedIn } from './store'
+import { kb } from './api/kbStore'
 
 const aiVisible = ref(false)
 const searchVisible = ref(false)
 const route = useRoute()
+const router = useRouter()
+
+const isLogin = computed(() => route.name === 'login')
 
 function openAi() {
+  if (route.name === 'assistant') return
+  if (!isLoggedIn()) {
+    router.push({ name: 'login', query: { redirect: route.fullPath } })
+    return
+  }
   aiVisible.value = true
 }
 function openSearch() {
@@ -24,17 +32,18 @@ watch(
   () => [route.name, route.params.qid, route.query.leaf, route.query.module, route.query.group],
   () => {
     const name = route.name
+    if (name === "assistant") aiVisible.value=false
     let title = 'Java 异常学习'
     let leafId = null
     let questionId = null
     if (name === 'knowledge') {
-      const l = leafById[route.query.leaf]
+      const l = kb.leafById[route.query.leaf]
       title = l ? '知识学习 · ' + l.title : '知识学习'
       leafId = route.query.leaf || null
     } else if (name === 'practice') {
-      if (route.query.leaf && leafById[route.query.leaf]) title = '题库 · ' + leafById[route.query.leaf].title
-      else if (route.query.group && groupById[route.query.group]) title = '题库 · ' + groupById[route.query.group].title
-      else if (route.query.module && moduleById[route.query.module]) title = '题库 · ' + moduleById[route.query.module].title
+      if (route.query.leaf && kb.leafById[route.query.leaf]) title = '题库 · ' + kb.leafById[route.query.leaf].title
+      else if (route.query.group && kb.groupById[route.query.group]) title = '题库 · ' + kb.groupById[route.query.group].title
+      else if (route.query.module && kb.moduleById[route.query.module]) title = '题库 · ' + kb.moduleById[route.query.module].title
       else title = '题库'
       leafId = route.query.leaf || null
     } else if (name === 'question') {
@@ -52,11 +61,16 @@ watch(
 </script>
 
 <template>
-  <div class="app-shell" :class="{ 'ai-open': aiVisible }">
+  <div v-if="isLogin" class="app-shell app-shell--bare">
+    <main class="app-content app-content--bare">
+      <router-view />
+    </main>
+  </div>
+  <div v-else class="app-shell" :class="{ 'ai-open': aiVisible }">
     <AppSidebar />
     <div class="main-wrap">
       <AppTopbar @open-ai="openAi" @open-search="openSearch" />
-      <main class="app-content">
+      <main class="app-content" :class="{ 'assistant-page': route.name === 'assistant' }">
         <router-view />
       </main>
     </div>

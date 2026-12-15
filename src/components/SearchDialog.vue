@@ -1,7 +1,8 @@
 <script setup>
 import { ref, watch, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
-import { searchKnowledge, knowledgeContent } from '../data'
+import { kbApi } from '../api'
+import { kb } from '../api/kbStore'
 
 const props = defineProps({
   modelValue: { type: Boolean, default: false }
@@ -11,6 +12,8 @@ const emit = defineEmits(['update:modelValue'])
 const router = useRouter()
 const query = ref('')
 const results = ref([])
+const searching = ref(false)
+const hot = ref(['异常传播', 'try-catch', '受检异常'])
 
 watch(
   () => props.modelValue,
@@ -23,21 +26,41 @@ watch(
   }
 )
 
+let timer = null
 function onInput() {
-  results.value = searchKnowledge(query.value)
+  clearTimeout(timer)
+  const q = query.value.trim()
+  if (!q) {
+    results.value = []
+    return
+  }
+  timer = setTimeout(async () => {
+    searching.value = true
+    try {
+      const r = await kbApi.search(q, 8)
+      results.value = (r && r.hits) || []
+    } catch (e) {
+      results.value = []
+    } finally {
+      searching.value = false
+    }
+  }, 250)
 }
 
-function openLeaf(id) {
+function openHit(hit) {
   emit('update:modelValue', false)
-  router.push({ name: 'knowledge', query: { leaf: id } })
+  const kpId = (hit.kpIds && hit.kpIds[0]) || null
+  if (kpId && kb.leafById[kpId]) {
+    router.push({ name: 'knowledge', query: { leaf: kpId } })
+  } else {
+    router.push({ name: 'knowledge' })
+  }
 }
 
-function short(id) {
-  const c = knowledgeContent[id]
-  return c ? c.o : ''
+function short(hit) {
+  const t = hit.text || ''
+  return t.length > 60 ? t.slice(0, 60) + '…' : t
 }
-
-const hot = ['异常传播', 'try-catch', '受检异常']
 </script>
 
 <template>
@@ -60,7 +83,7 @@ const hot = ['异常传播', 'try-catch', '受检异常']
         />
       </div>
     </template>
-    <div class="search-results">
+    <div class="search-results" v-loading="searching">
       <template v-if="!query.trim()">
         <p class="search-tip">热门搜索</p>
         <button v-for="h in hot" :key="h" class="search-result" @click="query = h; onInput()">
@@ -71,9 +94,11 @@ const hot = ['异常传播', 'try-catch', '受检异常']
         <el-empty description="未找到相关内容，换个关键词试试" :image-size="80" />
       </template>
       <template v-else>
-        <button v-for="l in results" :key="l.id" class="search-result" @click="openLeaf(l.id)">
-          <div class="sr-title">{{ l.title }}<el-tag size="small" effect="plain" type="info">{{ l.groupTitle }}</el-tag></div>
-          <div class="sr-desc">{{ short(l.id) }}</div>
+        <button v-for="hit in results" :key="hit.chunkId" class="search-result" @click="openHit(hit)">
+          <div class="sr-title">{{ hit.title }}
+            <el-tag size="small" effect="plain" type="info">{{ hit.kpIds && hit.kpIds[0] }}</el-tag>
+          </div>
+          <div class="sr-desc">{{ short(hit) }}</div>
         </button>
       </template>
     </div>
@@ -87,16 +112,17 @@ const hot = ['异常传播', 'try-catch', '受检异常']
   gap: 10px;
 }
 .search-input-wrap .search-symbol {
-  color: #66748c;
+  color: var(--text-placeholder);
   font-size: 20px;
 }
 .search-results {
   max-height: 420px;
   overflow: auto;
+  min-height: 120px;
 }
 .search-tip {
   margin: 6px 8px;
-  color: #66748c;
+  color: var(--text-placeholder);
   font-size: 10.5px;
 }
 </style>

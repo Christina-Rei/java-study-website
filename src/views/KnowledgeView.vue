@@ -1,49 +1,80 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import {
-  knowledgeTree, leafById, moduleById, knowledgeContent, qCountByLeaf,
-  relatedLeaves, leaves
-} from '../data'
+import { kb, loadContent, loadRelated } from '../api/kbStore'
+import { isLoggedIn } from '../store'
+import { recordApi } from '../api'
 import CodeBlock from '../components/CodeBlock.vue'
 import DifficultyTag from '../components/DifficultyTag.vue'
 
 const route = useRoute()
 const router = useRouter()
 
-const currentLeaf = computed(() => leafById[route.query.leaf] || knowledgeTree[0].groups[0].leaves[0])
-const currentModule = computed(() => moduleById[currentLeaf.value.moduleId])
-const c = computed(() => knowledgeContent[currentLeaf.value.id] || {})
-const rels = computed(() => relatedLeaves(currentLeaf.value.id))
-const qCount = computed(() => qCountByLeaf[currentLeaf.value.id] || 0)
+const currentLeaf = computed(() => kb.leafById[route.query.leaf] || kb.leaves[0] || null)
+const currentModule = computed(() => (currentLeaf.value ? kb.moduleById[currentLeaf.value.moduleId] : null))
+
+const c = ref({})
+const rels = ref([])
+const loadingContent = ref(false)
+
+const qCount = computed(() => (currentLeaf.value ? kb.qCountByLeaf[currentLeaf.value.id] || 0 : 0))
 const next = computed(() => {
-  const idx = leaves.indexOf(currentLeaf.value)
-  return idx >= 0 ? leaves[idx + 1] : null
+  if (!currentLeaf.value) return null
+  const idx = kb.leaves.indexOf(currentLeaf.value)
+  return idx >= 0 ? kb.leaves[idx + 1] : null
 })
+
+// 切换叶子时加载讲解内容与关联知识，并上报学习进度
+watch(
+  () => (currentLeaf.value && currentLeaf.value.id) || null,
+  async (id) => {
+    rels.value = []
+    c.value = {}
+    if (!id) return
+    loadingContent.value = true
+    try {
+      c.value = await loadContent(id)
+      rels.value = await loadRelated(id)
+      if (isLoggedIn()) {
+        recordApi.reportProgress({ kpId: id, progress: 60, status: 'learning' }).catch(() => {})
+      }
+    } catch (e) {
+      /* 内容加载失败时展示空态 */
+    } finally {
+      loadingContent.value = false
+    }
+  },
+  { immediate: true }
+)
 
 function selectLeaf(id) {
   router.push({ name: 'knowledge', query: { leaf: id } })
 }
 function selectModule(id) {
-  const m = moduleById[id]
-  router.push({ name: 'knowledge', query: { leaf: m.groups[0].leaves[0].id } })
+  const m = kb.moduleById[id]
+  if (m && m.groups[0] && m.groups[0].leaves[0]) {
+    router.push({ name: 'knowledge', query: { leaf: m.groups[0].leaves[0].id } })
+  }
 }
 function goPractice() {
-  router.push({ name: 'practice', query: { module: currentLeaf.value.moduleId, leaf: currentLeaf.value.id } })
+  if (currentLeaf.value) {
+    router.push({ name: 'practice', query: { module: currentLeaf.value.moduleId, leaf: currentLeaf.value.id } })
+  }
 }
 </script>
 
 <template>
   <div>
     <div class="page-head">
-      <div><h1>知识学习</h1><p class="sub">按知识分类系统学习 Java 异常处理</p></div>
+      <div><h1>知识学习</h1></div>
+      <el-button @click="router.push({name:'assistant',query:{leaf:currentLeaf?.id}})">询问助手</el-button>
       <el-button @click="goPractice">进入本节题库 ›</el-button>
     </div>
 
-    <section class="knowledge-layout">
+    <section class="knowledge-layout" v-if="currentLeaf">
       <aside class="knowledge-side">
         <h3 class="side-title">知识目录</h3>
-        <div v-for="m in knowledgeTree" :key="m.id">
+        <div v-for="m in kb.tree" :key="m.id">
           <button class="tree-module" :class="{ open: m.id === currentModule.id }" @click="selectModule(m.id)">
             <span>{{ m.title }}</span><span class="arrow">{{ m.id === currentModule.id ? '⌄' : '›' }}</span>
           </button>
@@ -58,7 +89,7 @@ function goPractice() {
                 @click="selectLeaf(l.id)"
               >
                 <span>{{ l.title }}</span>
-                <span v-if="qCountByLeaf[l.id]" class="q-dot" title="有题目"></span>
+                <span v-if="kb.qCountByLeaf[l.id]" class="q-dot" title="有题目"></span>
               </button>
             </div>
           </template>
@@ -126,7 +157,7 @@ function goPractice() {
           <div class="aside-card">
             <h4>关联知识</h4>
             <div class="aside-links">
-              <button v-for="id in rels" :key="id" @click="selectLeaf(id)">{{ leafById[id].title }} ›</button>
+              <button v-for="id in rels" :key="id" @click="selectLeaf(id)">{{ kb.leafById[id] ? kb.leafById[id].title : id }} ›</button>
             </div>
           </div>
           <div class="aside-card">
@@ -137,13 +168,15 @@ function goPractice() {
         </el-card>
       </aside>
     </section>
+
+    <el-empty v-else :description="kb.ready ? '知识数据为空' : '正在加载知识库…'" />
   </div>
 </template>
 
 <style scoped>
 .knowledge-side {
-  background: #151c2b;
-  border: 1px solid #262f42;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 12px 10px;
   max-height: calc(100vh - 96px);
@@ -152,8 +185,8 @@ function goPractice() {
   top: 78px;
 }
 .knowledge-main {
-  background: #151c2b;
-  border: 1px solid #262f42;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 26px 30px;
 }
@@ -164,6 +197,6 @@ function goPractice() {
 .side-title {
   margin: 4px 9px 10px;
   font-size: 12.5px;
-  color: #a9b5c9;
+  color: var(--text-regular);
 }
 </style>
